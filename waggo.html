@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waggo — Lost &amp; Found Dogs · Case Study · Stav Sharon</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rubik:wght@500;600;700&family=Heebo:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111111;--muted:#6B6B6B;--body:#3A3A3A;--lilac:#E9E5F7;--cloud:#F4EDF4;--sky:#E2E8F7;--pearl:#FAF9FC;--acc:#6A5BC9;
+--glass:rgba(255,255,255,.55);--gb:1px solid rgba(255,255,255,.85);--gs:inset 0 1px 0 rgba(255,255,255,.9),0 14px 40px rgba(17,17,17,.07);
+--head:'Rubik',sans-serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',monospace;--pad:clamp(18px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:var(--sans);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;
+background:linear-gradient(180deg,#E6E1F7 0,#F3E8F2 700px,#FAF9FC 1400px,#FAF9FC 3600px,#EEEAF8 4400px,#FAF9FC 5400px,#FAF9FC 9000px,#ECE8F8 10200px,#F4EDF4 11600px,#FAF9FC 13000px)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.w{max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+header.nav{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);background:rgba(250,249,252,.72);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border-bottom:1px solid rgba(17,17,17,.06);font-family:var(--mono);font-size:13px}
+header.nav a{color:var(--acc)}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:var(--gb);box-shadow:var(--gs)}
+section{padding:clamp(90px,11vw,140px) 0 0}
+.lbl{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h2{font-family:var(--head);font-weight:700;font-size:clamp(36px,4.6vw,56px);line-height:1.08;letter-spacing:-.02em;margin-top:10px;text-wrap:balance}
+.lead{font-size:clamp(17px,1.5vw,20px);line-height:1.6;color:var(--body);margin-top:16px;max-width:780px}
+.note{font-size:13.5px;color:var(--muted);margin-top:18px}
+.phone{position:relative;aspect-ratio:390/844;border-radius:12%/5.6%;overflow:hidden;border:clamp(5px,.6vw,8px) solid #111;background:#111;box-shadow:0 30px 60px rgba(17,17,17,.18)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+.chip{display:inline-flex;padding:9px 18px;border-radius:999px;font-size:14px;font-weight:600}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.st>*{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.st.in>*{opacity:1;transform:none}
+.st.in>*:nth-child(2){transition-delay:.08s}.st.in>*:nth-child(3){transition-delay:.16s}.st.in>*:nth-child(4){transition-delay:.24s}.st.in>*:nth-child(5){transition-delay:.32s}.st.in>*:nth-child(6){transition-delay:.4s}
+@media(prefers-reduced-motion:reduce){.rv,.st>*{opacity:1;transform:none;transition:none}*{animation:none!important}}
+
+/* hero */
+.hero{padding:clamp(40px,6vw,72px) 0 0}
+.htop{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.htop img{height:42px;width:auto}
+.hgrid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(24px,4vw,60px);align-items:center;margin-top:40px}
+.hero h1{font-family:var(--head);font-weight:700;font-size:clamp(48px,6.4vw,84px);line-height:1.02;letter-spacing:-.03em;margin-top:14px}
+.hero .lead{max-width:540px}
+.meta{display:flex;gap:clamp(20px,3vw,44px);margin-top:36px;flex-wrap:wrap}
+.meta b{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.meta span{font-size:17px;font-weight:700}
+.hphones{position:relative;height:clamp(440px,52vw,700px)}
+.hphones .phone{position:absolute}
+.hp1{width:36%;left:2%;top:14%;transform:rotate(-6deg);animation:fl1 7s ease-in-out infinite}
+.hp2{width:41%;left:29%;top:0;z-index:2;animation:fl2 6s ease-in-out infinite}
+.hp3{width:36%;right:2%;top:18%;transform:rotate(6deg);animation:fl3 8s ease-in-out infinite}
+@keyframes fl1{50%{transform:rotate(-6deg) translateY(-12px)}}
+@keyframes fl2{50%{transform:translateY(-16px)}}
+@keyframes fl3{50%{transform:rotate(6deg) translateY(-10px)}}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.hphones{height:110vw;max-height:560px}}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:22px;margin-top:48px}
+.card{border-radius:28px;padding:30px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.card:hover{transform:translateY(-5px)}
+.card .ic{width:54px;height:54px;border-radius:50%;background:#111;display:flex;align-items:center;justify-content:center}
+.card h4{font-size:21px;font-weight:700;margin-top:20px;letter-spacing:-.01em}
+.card p{font-size:16px;line-height:1.55;color:var(--body);margin-top:8px}
+.dark{background:#111;color:#fff;border-radius:28px;padding:32px 40px;display:flex;align-items:center;gap:28px;margin-top:22px}
+.dark .big{font-family:var(--head);font-size:44px;font-weight:700;flex-shrink:0}
+.dark .k{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#C9BFF0;flex-shrink:0}
+.dark p{font-size:18px;line-height:1.6}
+@media(max-width:860px){.cards{grid-template-columns:1fr 1fr}.dark{flex-direction:column;align-items:flex-start;gap:10px;padding:26px}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+
+/* posts */
+.posts{margin-top:48px;border-radius:36px;padding:clamp(28px,4vw,56px) clamp(20px,3vw,48px) clamp(40px,5vw,72px);background:linear-gradient(150deg,rgba(233,229,247,.9),rgba(244,237,244,.9) 55%,rgba(226,232,247,.9));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.4vw,32px);align-items:start}
+.post{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.post:nth-child(odd){transform:rotate(-1.5deg)}.post:nth-child(even){transform:rotate(1.5deg) translateY(22px)}
+.post:hover{transform:scale(1.03) rotate(0)}
+.post .shot{border-radius:18px;overflow:hidden;box-shadow:0 24px 48px rgba(17,17,17,.14);background:#fff;aspect-ratio:1185/1990}
+.post .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.post .who{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:18px}
+.post p{font-size:15.5px;line-height:1.5;margin-top:4px}
+@media(max-width:860px){.posts{grid-template-columns:1fr 1fr}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:48px}
+.stat{border-radius:28px;padding:28px 26px;display:flex;flex-direction:column;gap:12px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.stat:hover{transform:translateY(-5px)}
+.stat .n{font-family:var(--head);font-weight:700;font-size:56px;line-height:1}
+.stat p{font-size:16.5px;line-height:1.5;color:#2A2A2A}
+.stat .led{margin-top:auto;padding-top:12px;border-top:1px solid rgba(17,17,17,.08);font-size:14.5px;color:var(--body)}
+.stat .led b{color:#111}
+.t1{background:rgba(233,229,247,.75)!important}.t2{background:rgba(244,237,244,.75)!important}.t3{background:rgba(226,232,247,.75)!important}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
+.quote{border-radius:28px;padding:30px}
+.quote .m{font-family:var(--head);font-size:56px;line-height:.6;color:#C9BFF0}
+.quote p{font-size:19px;line-height:1.55;font-weight:500;margin-top:14px}
+.quote small{display:block;font-size:13px;color:var(--muted);margin-top:16px;font-weight:600}
+@media(max-width:860px){.stats,.quotes{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.stats,.quotes{grid-template-columns:1fr}}
+
+/* decision */
+.dec{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:start}
+.bigq{font-family:var(--head);font-weight:600;font-size:clamp(24px,2.4vw,30px);line-height:1.35;color:var(--acc);margin-top:32px}
+.dcol{display:flex;flex-direction:column;gap:16px}
+.dbox{border-radius:28px;padding:28px}
+.dbox .k{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.dbox p{font-size:16.5px;line-height:1.6}
+.opt{display:flex;gap:12px;font-size:16.5px;line-height:1.55;margin-top:10px}
+.opt:before{content:"";width:8px;height:8px;border-radius:50%;background:#8E80DB;margin-top:9px;flex-shrink:0}
+.dbox.blk{background:#111;color:#fff}.dbox.blk .k{color:#C9BFF0}
+@media(max-width:860px){.dec{grid-template-columns:1fr}}
+
+/* principles */
+.g1{background:#111!important;color:#fff}.g1 p{color:rgba(255,255,255,.8)!important}.g1 .ic{background:#fff!important}
+.g2{background:linear-gradient(120deg,#A99BEA,#D7A6D6 50%,#9DB8EC)!important}
+.g2 .ic,.g3 .ic,.g4 .ic{background:#111}
+
+/* prototype */
+.proto{margin-top:48px;border-radius:40px;padding:clamp(28px,4vw,60px);background:linear-gradient(150deg,rgba(233,229,247,.95),rgba(244,237,244,.95) 55%,rgba(226,232,247,.95));display:grid;grid-template-columns:1fr minmax(260px,330px);gap:clamp(24px,5vw,72px);align-items:center}
+.tabs{display:inline-flex;padding:4px;border-radius:999px;gap:4px}
+.tabs button{border:0;background:transparent;font:600 15px var(--sans);padding:10px 18px;border-radius:999px;cursor:pointer;color:var(--body)}
+.tabs button.on{background:#111;color:#fff}
+.steps{list-style:none;margin-top:26px;display:flex;flex-direction:column;gap:10px}
+.steps li{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:20px;cursor:pointer;transition:background .25s,transform .25s;font-size:16px}
+.steps li .no{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:rgba(17,17,17,.06);flex-shrink:0;transition:.25s}
+.steps li small{display:block;font-size:13.5px;color:var(--muted)}
+.steps li.on{background:rgba(255,255,255,.7);transform:translateX(4px)}
+.steps li.on .no{background:#111;color:#fff}
+.pphone{position:relative;cursor:pointer}
+.pphone .phone img{position:absolute;inset:0;opacity:0;transform:scale(1.02);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.pphone .phone img.on{opacity:1;transform:none}
+.tap{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;pointer-events:none;z-index:3}
+.tap:before,.tap:after{content:"";position:absolute;inset:0;border-radius:50%;border:2.5px solid #8E80DB;animation:ring 1.8s ease-out infinite}
+.tap:after{animation-delay:.9s}
+@keyframes ring{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.4);opacity:0}}
+.hint{font-size:13.5px;color:var(--muted);text-align:center;margin-top:16px}
+@media(max-width:860px){.proto{grid-template-columns:1fr}.pphone{max-width:300px;margin:0 auto}}
+
+/* flows */
+.row{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:clamp(14px,2.6vw,40px);margin-top:56px}
+.scr{text-align:center}
+.scr .phone{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.scr:hover .phone{transform:translateY(-10px);box-shadow:0 44px 70px rgba(17,17,17,.22)}
+.scr h5{font-size:18px;font-weight:700;margin-top:20px}
+.scr p{font-size:14.5px;color:var(--muted);margin-top:4px}
+.row3{--n:3;max-width:900px;margin-left:auto;margin-right:auto}
+@media(max-width:760px){.row{grid-template-columns:1fr 1fr;row-gap:40px}}
+
+/* visual */
+.explore{display:grid;grid-template-columns:repeat(4,1fr) 1.2fr;gap:clamp(12px,2vw,28px);align-items:end;margin-top:48px}
+.explore .scr:not(.pick){opacity:.5;transition:opacity .35s}
+.explore .scr:not(.pick):hover{opacity:1}
+.explore .phone{border-width:5px}
+.explore .pick small{color:var(--acc)}
+.explore small{display:block;font-size:13px;font-weight:600;color:var(--muted)}
+.vl{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;margin-top:40px}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sw>div{border-radius:24px;padding:12px}
+.sw i{display:block;height:100px;border-radius:16px;border:1px solid rgba(17,17,17,.06);transition:transform .3s}
+.sw>div:hover i{transform:scale(1.04)}
+.sw b{display:block;font-size:16px;margin-top:10px}.sw small{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.type{border-radius:28px;padding:34px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.type .a{font-family:var(--head);font-weight:700;font-size:60px;line-height:1}
+.type .b{font-family:Heebo,sans-serif;font-weight:500;font-size:44px;line-height:1}
+.type small{display:block;font-size:14px;color:var(--muted);margin-top:8px}
+.type hr{border:0;height:1px;background:#E6E3EE}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:860px){.explore{grid-template-columns:repeat(3,1fr)}.vl{grid-template-columns:1fr}}
+
+/* posters */
+.posters{display:flex;gap:40px;justify-content:center;align-items:flex-end;margin-top:48px}
+.posters img{border-radius:24px;box-shadow:0 30px 60px rgba(17,17,17,.14);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.posters img:hover{transform:translateY(-8px) rotate(-1deg)}
+.posters .f{width:min(52%,560px)}.posters .s{width:min(34%,370px)}
+@media(max-width:600px){.posters{flex-direction:column;align-items:center}.posters .f,.posters .s{width:90%}}
+
+/* next */
+.nx{display:grid;grid-template-columns:1fr auto;gap:clamp(28px,6vw,80px);align-items:center}
+.nx .phone{width:clamp(220px,24vw,320px);transform:rotate(-4deg)}
+.pill{border-radius:20px;padding:18px 22px;font-size:17px;font-weight:600;margin-top:12px}
+.learn{border-radius:36px;padding:clamp(30px,5vw,60px)}
+.learn .two{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:28px}
+.learn .two p{font-size:18px;line-height:1.65;color:#2A2A2A}
+.learn .lim{margin-top:28px;padding-top:22px;border-top:1px solid rgba(17,17,17,.08);font-size:16px;color:var(--body)}
+@media(max-width:860px){.nx{grid-template-columns:1fr;justify-items:center}.learn .two{grid-template-columns:1fr;gap:18px}}
+.end{text-align:center;padding:clamp(100px,12vw,150px) 0 0}
+.end img{height:60px;width:auto;margin:0 auto}
+.end p{font-family:var(--head);font-weight:700;font-size:clamp(28px,3vw,40px);margin-top:20px}
+.next{display:block;max-width:1240px;margin:clamp(80px,10vw,130px) auto 0;padding:clamp(48px,7vw,96px) var(--pad);border-top:1px solid rgba(17,17,17,.06)}
+.next .nl{display:block;font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.next .nn{display:block;font-family:var(--head);font-weight:700;font-size:clamp(40px,6vw,80px);letter-spacing:-.02em;line-height:1.05;margin-top:8px}
+.next .nn b{display:inline-block;transition:transform .3s}.next:hover .nn b{transform:translateX(10px)}
+.next .ns{display:block;font-size:15px;opacity:.6;margin-top:6px}
+footer{padding:40px var(--pad) 56px;max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="nav"><a href="index.html#ux">← Stav Sharon</a><span>Waggo</span></header>
+
+<header class="hero"><div class="w">
+ <div class="htop rv"><img src="media/waggo/logo.png" alt="Waggo">
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="chip glass">UX / UI</span><span class="chip glass">User research</span><span class="chip glass">Branding</span></div></div>
+ <div class="hgrid">
+  <div class="rv">
+   <div class="lbl">Case study · 2026</div>
+   <h1>Every lost dog finds its way home</h1>
+   <p class="lead">An app that connects owners, finders and volunteers, and replaces endless Facebook scrolling with smart photo matching.</p>
+   <div class="meta"><div><b>Role</b><span>Sole product designer</span></div><div><b>Platform</b><span>Web app · Mobile</span></div><div><b>Scope</b><span>45 screens · 4 flows</span></div></div>
+  </div>
+  <div class="hphones rv">
+   <div class="phone hp1"><img src="media/waggo/onboarding.jpg" alt="Onboarding"></div>
+   <div class="phone hp2"><img src="media/waggo/home.jpg" alt="Home"></div>
+   <div class="phone hp3"><img src="media/waggo/scan.jpg" alt="Photograph the dog"></div>
+  </div>
+ </div>
+</div></header>
+
+<section><div class="w">
+ <div class="rv"><div class="lbl">01 · The problem</div><h2>When a dog goes missing, everything scatters</h2>
+ <p class="lead">Hundreds of posts across dozens of groups, and no way to know whether the dog someone found is yours. The problem has three sides.</p></div>
+ <div class="cards st">
+  <div class="card glass"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></div><h4>Owners</h4><p>Scrolling hundreds of posts under stress, not knowing what to do first.</p></div>
+  <div class="card glass"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M12 21c-.4 0-7-5.7-7-11a7 7 0 0 1 14 0c0 5.3-6.6 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div><h4>Finders</h4><p>Want to help, but can't take the dog home and don't know who to call.</p></div>
+  <div class="card glass"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3.6 8.2 8 12l4-6.2 4 6.2 4.4-3.8-1.7 9.6H5.3z"/></svg></div><h4>Volunteers</h4><p>Ready to scan chips, drive and foster, but the posts never reach them.</p></div>
+ </div>
+ <div class="dark rv"><div class="big">×2</div><p>I've found two lost dogs on the street myself. One had no chip, and its owners only reached me a day later, through a Facebook post. That's where the idea came from.</p></div>
+</div></section>
+
+<section><div class="w">
+ <div class="rv"><div class="lbl">02 · How it works today</div><h2>A feed full of lost dogs</h2>
+ <p class="lead">Four real posts, all shared within about a day. Each is a different person with a different need, and each depends on the right stranger scrolling past at the right moment.</p></div>
+ <div class="posts st">
+  <div class="post"><div class="shot"><img src="media/waggo/fb1.jpg" alt="Facebook post: found tied to a bench" loading="lazy"></div><div class="who">Finder</div><p>Found tied to a bench in Tel Aviv, no chip. Later edited: the owners were found.</p></div>
+  <div class="post"><div class="shot"><img src="media/waggo/fb2.jpg" alt="Facebook post: scared dog near a junction" loading="lazy"></div><div class="who">Finder</div><p>Running and scared near a junction. Tried to catch her, no luck.</p></div>
+  <div class="post"><div class="shot"><img src="media/waggo/fb3.jpg" alt="Facebook post: dog lost on a hike" loading="lazy"></div><div class="who">Owner</div><p>Lost on a family hike. She doesn't hear well. The kids are heartbroken.</p></div>
+  <div class="post"><div class="shot"><img src="media/waggo/fb4.jpg" alt="Facebook post: asking for a chip scanner" loading="lazy"></div><div class="who">Finder → volunteers</div><p>Found a dog in Rehovot. "Is there a scanner in the area?"</p></div>
+ </div>
+ <p class="note" style="text-align:center">Real posts from Facebook groups. Names, profile photos and people are blurred.</p>
+</div></section>
+
+<section><div class="w">
+ <div class="rv"><div class="lbl">03 · Research</div><h2>What people told me</h2>
+ <p class="lead">A branded survey with a separate track for each side. 13 people from across the country, recruited in dog groups on Facebook. A small sample, so the numbers point a direction rather than prove one.</p></div>
+ <div class="stats st">
+  <div class="stat glass t1"><div class="n" data-c="11/13">11/13</div><p>would use an app that compares a dog's photo with dogs reported nearby</p><div class="led"><b>Led to:</b> a photo as the first and main action</div></div>
+  <div class="stat glass t2"><div class="n">5/5</div><p>owners posted on Facebook in the first hour, and all described stress and confusion</p><div class="led"><b>Led to:</b> a guided first hour, and a ready-made Facebook poster</div></div>
+  <div class="stat glass t3"><div class="n">3/4</div><p>finders didn't know a lost dog can be scanned for a chip</p><div class="led"><b>Led to:</b> chip scanning as step one, and volunteers with scanners</div></div>
+  <div class="stat glass t2"><div class="n">2/5</div><p>average score finders gave to "I knew what to do"</p><div class="led"><b>Led to:</b> one clear next step on every screen</div></div>
+  <div class="stat glass t3"><div class="n">2/4</div><p>finders couldn't keep the dog with them</p><div class="led"><b>Led to:</b> "Can't stay?" A volunteer comes to take over</div></div>
+  <div class="stat glass t1"><div class="n">5/5</div><p>importance volunteers gave to knowing how a case ended</p><div class="led"><b>Led to:</b> a neighborhood community, and closing the loop with everyone who helped</div></div>
+ </div>
+ <div class="dark rv"><div class="k">The surprise</div><p>All five owners had a chip with up-to-date details, and two of them never found their dog. A chip only helps once someone thinks to scan it.</p></div>
+ <div class="quotes st">
+  <div class="quote glass"><div class="m">”</div><p>I didn't know what to do first. I was confused and stressed, and that's what held me back the most.</p><small>Owner who lost a dog</small></div>
+  <div class="quote glass"><div class="m">”</div><p>Apart from WhatsApp and Facebook groups, you're alone with the dog and don't know what to do.</p><small>Finder · Haifa</small></div>
+  <div class="quote glass"><div class="m">”</div><p>So many posts never update what happened. People post and just disappear.</p><small>Volunteer · Sharon</small></div>
+ </div>
+ <p class="note">Quotes translated from Hebrew.</p>
+</div></section>
+
+<section><div class="w dec">
+ <div class="rv"><div class="lbl">04 · The key decision</div><h2>No sign-up when it matters</h2>
+ <p class="lead">The most common reason not to use the app, mentioned 5 times, was that it might be complicated or ask for registration. A finder has a scared dog in front of them and a few minutes at most.</p>
+ <p class="bigq">"Go straight to photographing the dog and searching. If it's more complicated than that, I'd struggle to use it in the moment."</p>
+ <p class="note" style="font-weight:600">Survey respondent</p></div>
+ <div class="dcol st">
+  <div class="dbox glass"><div class="k">The options</div>
+   <div class="opt"><span><b>Sign up first</b>, like most apps. Easier to build and moderate, but it loses finders at the exact moment they're needed.</span></div>
+   <div class="opt"><span><b>Fully anonymous.</b> No friction, but no way to follow up, talk, or hand the dog over safely.</span></div>
+   <div class="opt"><span><b>Act first, identify later.</b> Photo and matches with no account. A phone number only when it's needed to talk or hand over.</span></div></div>
+  <div class="dbox glass"><div class="k">Why the third</div><p>Finding a match is what the finder came for, so it never waits behind a form. Owners, who have more time and more at stake, create a profile when they report, and 4 of 5 said they'd set one up in advance.</p></div>
+  <div class="dbox blk"><div class="k">The trade-off</div><p>An open door also lets in false reports. So a dog is never handed over on a match alone: the owner answers a secret sign, shows photos from before the dog went missing, and the chip is scanned at a vet or a safe point.</p></div>
+ </div>
+</div></section>
+
+<section><div class="w">
+ <div class="rv"><div class="lbl">05 · Principles</div><h2>Four rules behind the design</h2></div>
+ <div class="cards st" style="--n:4">
+  <div class="card g1"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></div><h4>No sign-up in the moment</h4><p>A finder takes a photo and the search starts. No install, no account.</p></div>
+  <div class="card g2"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><h4>One clear next step</h4><p>Under stress, every screen has one obvious action, not a list of options.</p></div>
+  <div class="card glass g3"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></div><h4>Private by default</h4><p>Locations stay approximate, and contact details are shared only once there's a match.</p></div>
+  <div class="card glass g4"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M12 20.3c-.5 0-8.3-4.5-8.3-10.4A4.6 4.6 0 0 1 12 7.3a4.6 4.6 0 0 1 8.3 2.6c0 5.9-7.8 10.4-8.3 10.4z"/></svg></div><h4>Close the loop</h4><p>Everyone who helped hears when the dog gets home.</p></div>
+ </div>
+</div></section>
+
+<section id="prototype"><div class="w">
+ <div class="rv"><div class="lbl">06 · Try it</div><h2>Found a dog? Tap through it</h2>
+ <p class="lead">An interactive walk through the finder's flow. Tap the phone, or pick a step, to see what happens with a match and without one.</p></div>
+ <div class="proto rv">
+  <div>
+   <div class="tabs glass" role="tablist"><button class="on" data-path="match" role="tab">There's a match</button><button data-path="nomatch" role="tab">No match yet</button></div>
+   <ol class="steps" id="steps"></ol>
+  </div>
+  <div>
+   <div class="pphone" id="pphone" role="button" tabindex="0" aria-label="Next screen">
+    <div class="phone" id="pscreen"></div>
+    <span class="tap" id="tap"></span>
+   </div>
+   <p class="hint">Tap the phone to continue</p>
+  </div>
+ </div>
+</div></section>
+
+<section><div class="w">
+ <div class="rv"><div class="lbl">07 · Found a dog · There's a match</div><h2>One photo, and the owner is one call away</h2>
+ <p class="lead">One shutter button, no sign-up. If the dog matches one reported missing, the match takes over the screen: the dog, the owner and a big call button. Everything else waits below.</p></div>
+ <div class="row st">
+  <div class="scr"><div class="phone"><img src="media/waggo/scan.jpg" alt="" loading="lazy"></div><h5>Photo</h5><p>One shutter button, no sign-up</p></div>
+  <div class="scr"><div class="phone"><img src="media/waggo/foundnow.jpg" alt="" loading="lazy"></div><h5>There's a match</h5><p>The owner and a call button come first</p></div>
+  <div class="scr"><div class="phone"><img src="media/waggo/verify.jpg" alt="" loading="lazy"></div><h5>Verify ownership</h5><p>Secret sign, photos and chip before handover</p></div>
+  <div class="scr"><div class="phone"><img src="media/waggo/reunited.jpg" alt="" loading="lazy"></div><h5>Home again</h5><p>Thanks to everyone who helped</p></div>
+ </div>
+</div></section>
+
+<section><div class="w">
+ <div class="rv"><div class="lbl">08 · Found a dog · No match yet</div><h2>No match? A clear next step</h2>
+ <p class="lead">The screen says so plainly and keeps checking in the background. The finder picks what they can actually do: stay and scan for a chip, ask volunteers for help, or mark the dog on the map and go.</p></div>
+ <div class="row row3 st">
+  <div class="scr"><div class="phone"><img src="media/waggo/foundnownomatch.jpg" alt="" loading="lazy"></div><h5>No match right now</h5><p>Three simple options</p></div>
+  <div class="scr"><div class="phone"><img src="media/waggo/chipnearby.jpg" alt="" loading="lazy"></div><h5>Chip scan</h5><p>Step one, with a way forward either way</p></div>
+  <div class="scr"><div class="phone"><img src="media/waggo/helpsearching.jpg" alt="" loading="lazy"></div><h5>Finding a volunteer</h5><p>When the finder can't stay</p></div>
+ </div>
+</div></section>
+
+<section><div class="w">
+ <div class="rv"><div class="lbl">09 · Lost a dog</div><h2>From panic to a plan</h2>
+ <p class="lead">A two-step report, a ready-made poster to share, and sightings that arrive in a secure chat.</p></div>
+ <div class="row st">
+  <div class="scr"><div class="phone"><img src="media/waggo/lostreport.jpg" alt="" loading="lazy"></div><h5>Report</h5><p>Photos and details in two steps</p></div>
+  <div class="scr"><div class="phone"><img src="media/waggo/lostactive.jpg" alt="" loading="lazy"></div><h5>Active search</h5><p>Sightings, a poster and closing the report</p></div>
+  <div class="scr"><div class="phone"><img src="media/waggo/chat.jpg" alt="" loading="lazy"></div><h5>Secure chat</h5><p>No phone number shared</p></div>
+  <div class="scr"><div class="phone"><img src="media/waggo/reunited.jpg" alt="" loading="lazy"></div><h5>Home again</h5><p>Thanks to everyone who helped</p></div>
+ </div>
+</div></section>
+
+<section><div class="w">
+ <div class="rv"><div class="lbl">10 · Neighborhood keepers</div><h2>A community that shows up</h2>
+ <p class="lead">Volunteers with a chip scanner, a car or free time get calls from their own area, and see the difference they make.</p></div>
+ <div class="row st">
+  <div class="scr"><div class="phone"><img src="media/waggo/community.jpg" alt="" loading="lazy"></div><h5>Community</h5><p>Open calls and local activity</p></div>
+  <div class="scr"><div class="phone"><img src="media/waggo/volunteerenroute.jpg" alt="" loading="lazy"></div><h5>On the way</h5><p>Navigation with Waze or Google Maps</p></div>
+  <div class="scr"><div class="phone"><img src="media/waggo/myreports.jpg" alt="" loading="lazy"></div><h5>Profile</h5><p>My dogs and my activity</p></div>
+  <div class="scr"><div class="phone"><img src="media/waggo/homemap.jpg" alt="" loading="lazy"></div><h5>Map</h5><p>Every report in the area</p></div>
+ </div>
+</div></section>
+
+<section><div class="w">
+ <div class="rv"><div class="lbl">11 · Privacy and safety</div><h2>Help the dog, protect the people</h2></div>
+ <div class="cards st" style="--n:4">
+  <div class="card glass"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h4>Approximate location</h4><p>Only general areas are shown, never addresses.</p></div>
+  <div class="card glass"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></div><h4>Contact on a match</h4><p>Sightings go through a secure chat. A phone number is shared only with a matched owner.</p></div>
+  <div class="card glass"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5 19.5 5.4v5.8c0 4.8-3.2 8.6-7.5 10.6-4.3-2-7.5-5.8-7.5-10.6V5.4z"/></svg></div><h4>Proof of ownership</h4><p>A secret sign and a chip scan before every handover.</p></div>
+  <div class="card glass"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3.5 6.8 9 4.5l6 2.5 5.5-2.3v12.5L15 19.5l-6-2.5-5.5 2.3z"/></svg></div><h4>Safe handover point</h4><p>A vet or a hub, never someone's home.</p></div>
+ </div>
+</div></section>
+
+<section><div class="w">
+ <div class="rv"><div class="lbl">12 · Visual language</div><h2>Soft, calm and clear</h2>
+ <p class="lead">A gentle pastel gradient, iOS-style glass and one strong black for actions. People open Waggo on one of their worst days. Four color directions were tested on the same screens, and strong color competed with the dog photos and added tension.</p></div>
+ <div class="explore st">
+  <div class="scr"><div class="phone"><img src="media/waggo/homerose.jpg" alt="" loading="lazy"></div><h5>Burgundy</h5><small>Explored</small></div>
+  <div class="scr"><div class="phone"><img src="media/waggo/homechoco.jpg" alt="" loading="lazy"></div><h5>Chocolate</h5><small>Explored</small></div>
+  <div class="scr"><div class="phone"><img src="media/waggo/homeviolet.jpg" alt="" loading="lazy"></div><h5>Violet</h5><small>Explored</small></div>
+  <div class="scr"><div class="phone"><img src="media/waggo/homemono.jpg" alt="" loading="lazy"></div><h5>Black &amp; white</h5><small>Explored</small></div>
+  <div class="scr pick"><div class="phone"><img src="media/waggo/home.jpg" alt="" loading="lazy"></div><h5>Pastel &amp; glass</h5><small>Chosen</small></div>
+ </div>
+ <div class="vl st">
+  <div class="sw">
+   <div class="glass"><i style="background:#111111"></i><b>Black</b><small>#111111</small></div>
+   <div class="glass"><i style="background:#E9E5F7"></i><b>Lilac</b><small>#E9E5F7</small></div>
+   <div class="glass"><i style="background:#F4EDF4"></i><b>Cloud pink</b><small>#F4EDF4</small></div>
+   <div class="glass"><i style="background:#E2E8F7"></i><b>Sky</b><small>#E2E8F7</small></div>
+   <div class="glass"><i style="background:#FAF9FC"></i><b>Pearl</b><small>#FAF9FC</small></div>
+   <div class="glass"><i style="background:linear-gradient(120deg,#A99BEA,#D7A6D6 50%,#9DB8EC)"></i><b>Match</b><small>AI accent</small></div>
+  </div>
+  <div class="type glass">
+   <div><div class="a">אבג Aa</div><small>Rubik · Headlines and brand</small></div><hr>
+   <div><div class="b">אבג Aa</div><small>Heebo · Interface and text</small></div><hr>
+   <div class="btns"><span class="chip" style="background:#111;color:#fff">Primary</span><span class="chip glass">Glass</span><span class="chip" style="background:#EEEAF8">Tag</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section><div class="w">
+ <div class="rv"><div class="lbl">13 · Distribution</div><h2>Don't fight Facebook. Feed it.</h2>
+ <p class="lead">Every report creates a poster for the feed and for stories, with a report code and a link that brings people back to the app.</p></div>
+ <div class="posters rv"><img class="f" src="media/waggo/poster.jpg" alt="Lost dog poster" loading="lazy"><img class="s" src="media/waggo/foundstory.jpg" alt="Found dog story" loading="lazy"></div>
+</div></section>
+
+<section><div class="w nx">
+ <div class="rv"><div class="lbl">14 · What's next</div><h2>A QR tag for the collar</h2>
+ <p class="lead">A low-cost tag linked to the dog's profile. Whoever finds the dog scans it without the app, and the owner is notified. It's also the first direction for revenue. Early users won't have one, so the product has to work without it.</p>
+ <div class="st"><div class="pill glass">Usability testing of the "found a dog" flow</div><div class="pill glass">A wider survey and in-depth interviews</div><div class="pill glass">A pilot with volunteers in one area</div></div></div>
+ <div class="phone rv"><img src="media/waggo/taglost.jpg" alt="QR tag page" loading="lazy"></div>
+</div></section>
+
+<section><div class="w"><div class="learn glass rv">
+ <div class="lbl">15 · What I learned</div><h2>Design for the hardest five minutes</h2>
+ <div class="two"><p>Every key screen was checked against one question: would this work for someone holding a scared dog's leash with one hand? That ruled out sign-up walls, long forms and screens with more than one main action.</p>
+ <p>The research also shifted the focus. The first idea was photo matching. The answers showed that the gap is just as much about people: finders who can't stay, and volunteers no one can reach.</p></div>
+ <div class="lim"><b style="color:#111">Limits:</b> 13 survey responses, only two of them volunteers, and no usability testing yet. Testing the "found a dog" flow is the next step. Dog names, photos and data in the screens are illustrative.</div>
+</div></div></section>
+
+<div class="end rv"><img src="media/waggo/logo.png" alt="Waggo"><p>Every dog, on its way home.</p></div>
+
+<a class="next" href="croptimize.html"><span class="nl">Next project</span><span class="nn">Croptimize <b>→</b></span><span class="ns">Crop sourcing platform</span></a>
+<footer><a href="index.html#ux">← All work</a><span>© 2026 Stav Sharon</span></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv,.st').forEach(el=>io.observe(el));
+const P={
+ match:[['scan','Photograph the dog','One shutter button, no sign-up',50,81],['foundnow','There\'s a match','The owner and a call button come first',51,47],['verify','Verify ownership','Secret sign, photos and chip',50,88],['reunited','Home again','Everyone who helped hears about it',50,86]],
+ nomatch:[['scan','Photograph the dog','One shutter button, no sign-up',50,81],['foundnownomatch','No match right now','Pick what you can do',50,30],['chipnearby','Chip scan','Step one, chip or no chip',72,93],['helpsearching','Finding a volunteer','When you can\'t stay',50,93]]
+};
+let path='match',i=0;
+const scr=document.getElementById('pscreen'),steps=document.getElementById('steps'),tap=document.getElementById('tap'),ph=document.getElementById('pphone');
+Object.values(P).flat().forEach(([k])=>{if(!scr.querySelector('[data-k="'+k+'"]')){const im=new Image();im.src='media/waggo/'+k+'.jpg';im.alt='';im.dataset.k=k;scr.appendChild(im)}});
+function draw(){
+ const s=P[path];
+ steps.innerHTML=s.map((x,n)=>`<li class="${n===i?'on':''}" data-n="${n}"><span class="no">${n+1}</span><span>${x[1]}<small>${x[2]}</small></span></li>`).join('');
+ scr.querySelectorAll('img').forEach(im=>im.classList.toggle('on',im.dataset.k===s[i][0]));
+ tap.style.left=s[i][3]+'%';tap.style.top=s[i][4]+'%';
+}
+steps.addEventListener('click',e=>{const li=e.target.closest('li');if(li){i=+li.dataset.n;draw()}});
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));path=b.dataset.path;i=0;draw()}));
+const adv=()=>{i=(i+1)%P[path].length;draw()};
+ph.addEventListener('click',adv);ph.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();adv()}});
+draw();
+</script>
+</body>
+</html>
