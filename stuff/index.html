@@ -77,29 +77,27 @@ ul,ol{list-style:none}li{display:flex;flex-direction:column;padding:12px 0;borde
 @supports(width:1cqh){.phone{width:min(78cqw,calc((100cqh - 24px)*.4617),290px);height:calc(min(78cqw,calc((100cqh - 24px)*.4617),290px)*2.166)}.deck{width:min(70cqw,calc(100cqh*.4617),290px);height:calc(min(70cqw,calc(100cqh*.4617),290px)*2.166)}}
 .phone{border:0;padding:0;border-radius:30px;overflow:hidden;box-shadow:0 30px 60px #0007;background:#fff}
 .phone img,.deck img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-select:none}
-.phone{touch-action:pan-y;cursor:grab}.phone img{transition:transform .32s cubic-bezier(.2,.7,.2,1);-webkit-user-drag:none}.phone.drag img{transition:none}
-.flow .tilt{position:relative}.flow[data-touched] .hint{opacity:0}
-.dots{display:flex;gap:8px}.dots i{width:8px;height:8px;border-radius:99px;background:#FFF5D066;transition:width .3s,background .3s}.dots i.on{width:24px;background:#FFF5D0}
-.deck{touch-action:pan-y;cursor:grab}
+.phone img{transition:transform .32s cubic-bezier(.2,.7,.2,1);-webkit-user-drag:none}
+.flow .tilt{position:relative}.uxs.used .hint{opacity:0}
+.ux .stage{touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 .deck img{border-radius:30px;box-shadow:0 20px 50px #0006;transition:transform .35s,opacity .35s;-webkit-user-drag:none}
 .win{width:100%;max-width:620px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 30px 60px #0007;display:flex;flex-direction:column;height:min(100% - 60px,440px)}
 .barw{display:flex;gap:6px;padding:10px 12px;background:#e9ece8}.barw i{width:9px;height:9px;border-radius:50%;background:#aeb6af}
-.view{position:relative;flex:1;min-height:0}.pan{height:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.hint{position:absolute;right:14px;top:50%;margin-top:-32px;display:flex;flex-direction:column;align-items:center;justify-content:center;width:72px;height:64px;border-radius:20px;background:#0123FC;color:#FFF5D0;font-weight:800;font-size:13px;pointer-events:none;box-shadow:0 8px 24px #0006;animation:nudge 1.4s ease-in-out infinite;transition:opacity .4s}
-.hint svg{width:44px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.desk[data-touched] .hint{opacity:0}@keyframes nudge{50%{transform:translateX(-26px)}}
-.track-x{height:14px;flex:none;padding:5px 14px;background:#e9ece8}.track-x i{display:block;height:4px;border-radius:4px;background:#0d3427;width:50%}
-.pan img{display:none;height:100%;width:auto;max-width:none}.pan img.on{display:block}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.tabs button{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid #FFF5D0;font-size:14px;font-weight:600}.tabs button[aria-pressed=true]{background:#FFF5D0;color:#0d3427}
+.view{position:relative;flex:1;min-height:0;overflow:hidden}.hint{position:absolute;right:14px;top:50%;margin-top:-32px;display:flex;flex-direction:column;align-items:center;justify-content:center;width:72px;height:64px;border-radius:20px;background:#0123FC;color:#FFF5D0;font-weight:800;font-size:13px;pointer-events:none;box-shadow:0 8px 24px #0006;animation:nudge 1.4s ease-in-out infinite;transition:opacity .4s}
+.hint svg{width:44px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}@keyframes nudge{50%{transform:translateX(-26px)}}
+.pan{height:100%}.pan img{display:none;width:100%;height:100%;object-fit:cover;object-position:0 0}.pan img.on{display:block;animation:look 3.6s .2s ease-in-out forwards;animation-play-state:paused}.uxs.run .pan img.on{animation-play-state:running}@keyframes look{to{object-position:100% 0}}
 .cta{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font:400 12px 'Space Mono',monospace;letter-spacing:.08em}
 .cta a{font:600 15px Outfit,sans-serif;letter-spacing:0;display:inline-flex;align-items:center;min-height:44px;padding:0 24px;border-radius:99px;border:1.5px solid #FFF5D0;text-decoration:none}
-.row{display:flex;gap:8px}.nextp{min-height:44px;padding:0 20px;border-radius:99px;background:#FFF5D0;color:#0B0B0D;font:600 15px Outfit,sans-serif}
-@media(min-width:900px){.uxs{display:flex}.ux{position:relative;inset:auto;flex:1;min-width:0;visibility:visible;padding-bottom:74px}.nextp,.uxs>.under{display:none}}
+.row{display:flex;gap:8px}
+.ux>.under{display:none}
+@media(min-width:900px){.uxs{display:flex}.ux>.under{display:flex}.ux{position:relative;inset:auto;flex:1;min-width:0;visibility:visible;padding-bottom:102px}.uxs>.under{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.logos{overflow-x:auto}}
 </style></head><body>
 <div class="top"><img src="logo-cream.png" alt="&amp;stuff creative"></div>
 <button type="button" id="all" aria-expanded="false" aria-controls="menu">All work</button>
 <nav id="menu" hidden aria-label="Sections"><button type="button" data-go="photo">Photography</button><button type="button" data-go="reels">Social &amp; content</button><button type="button" data-go="design">Creative design</button><button type="button" data-go="brand">Branding &amp; print</button><button type="button" data-go="ux">UX/UI</button></nav>
 <button type="button" id="info" aria-label="About &amp;stuff" aria-expanded="false">i</button>
-<main id="reel"><section class="slide show photo" data-show="photo" aria-label="Photography"><div class="panes" tabindex="0" role="button" aria-label="Next work"></div><div class="under"><span class="tap">Tap for more</span><div class="bars"></div></div><p class="line">Photography</p></section><section class="slide show reels" data-show="reels" aria-label="Social &amp; content"><div class="panes" tabindex="0" role="button" aria-label="Next work"></div><div class="under"><span class="tap">Tap for more</span><div class="bars"></div></div><p class="line">Social &amp; content</p></section><section class="slide show design" data-show="design" aria-label="Creative design"><div class="panes" tabindex="0" role="button" aria-label="Next work"></div><div class="under"><span class="tap">Tap for more</span><div class="bars"></div></div><p class="line">Creative design</p></section><section class="slide show design brand" data-show="brand" aria-label="Branding &amp; print"><div class="panes" tabindex="0" role="button" aria-label="Next work"></div><div class="under"><span class="tap">Tap for more</span><div class="bars"></div></div><p class="line">Branding &amp; print</p></section><section class="slide uxs" data-sec="ux" aria-label="UX/UI"><div class="ux flow cur"><div class="stage"><div class="tilt"><button type="button" class="phone" aria-label="Swipe for the next screen"><img src="../media/waggo/onboarding.jpg" alt="Welcome" draggable="false" class="on"><img src="../media/waggo/home.jpg" alt="Home" draggable="false"><img src="../media/waggo/lostreport.jpg" alt="Report a lost dog" draggable="false"><img src="../media/waggo/lostactive.jpg" alt="Match found" draggable="false"><img src="../media/waggo/community.jpg" alt="Volunteer community" draggable="false"><img src="../media/waggo/reunited.jpg" alt="Back home" draggable="false"></button><span class="hint" aria-hidden="true"><svg viewBox="0 0 48 24"><path d="M12 5 5 12l7 7M36 5l7 7-7 7M6 12h36"/></svg>Swipe</span></div><div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="cta"><span>Swipe the screens</span><div class="row"><a href="waggo.html">View case</a><button type="button" class="nextp">Next project</button></div></div></div><div class="ux swipe"><div class="stage"><div class="deck" tabindex="0" role="button" aria-label="Next screen"><img src="../media/vidit/10-discover.jpg" alt="Discover" draggable="false"><img src="../media/vidit/12-match.jpg" alt="Match" draggable="false"><img src="../media/vidit/14-chat.jpg" alt="Chat" draggable="false"><img src="../media/vidit/18-call.jpg" alt="Video call" draggable="false"></div></div><div class="cta"><span>Swipe the screens</span><div class="row"><a href="vidit.html">View case</a><button type="button" class="nextp">Next project</button></div></div></div><div class="ux desk"><div class="stage"><div class="win"><div class="barw" aria-hidden="true"><i></i><i></i><i></i></div><div class="view"><div class="pan"><img src="../media/crop2/find.jpg" alt="Search screen" draggable="false" class="on"><img src="../media/crop2/filters.jpg" alt="Filters screen" draggable="false"><img src="../media/cs/farm.jpg" alt="Farm screen" draggable="false"><img src="../media/cs/vendor.jpg" alt="Supplier screen" draggable="false"></div><span class="hint" aria-hidden="true"><svg viewBox="0 0 48 24"><path d="M12 5 5 12l7 7M36 5l7 7-7 7M6 12h36"/></svg>Drag</span></div><div class="track-x" aria-hidden="true"><i></i></div></div><div class="tabs"><button type="button" aria-pressed="true">Search</button><button type="button" aria-pressed="false">Filters</button><button type="button" aria-pressed="false">Farm</button><button type="button" aria-pressed="false">Supplier</button></div></div><div class="cta"><span>Drag sideways to look around</span><div class="row"><a href="croptimize.html">View case</a><button type="button" class="nextp">Next project</button></div></div></div><div class="under"><div class="bars"><button type="button" aria-label="UX/UI project 1"></button><button type="button" aria-label="UX/UI project 2"></button><button type="button" aria-label="UX/UI project 3"></button></div></div><p class="line">UX/UI</p></section><section class="slide end" aria-label="About us"><h2>Want to hear a bit about us?</h2><button type="button" id="more">Tell me more</button><p>Keep scrolling to see the work again</p></section><section class="slide show photo" data-show="photo" aria-label="Photography" id="again" aria-hidden="true" inert><div class="panes" tabindex="0" role="button" aria-label="Next work"></div><div class="under"><span class="tap">Tap for more</span><div class="bars"></div></div><p class="line">Photography</p></section></main>
+<main id="reel"><section class="slide show photo" data-show="photo" aria-label="Photography"><div class="panes" tabindex="0" role="button" aria-label="Next work"></div><div class="under"><span class="tap">Tap for more</span><div class="bars"></div></div><p class="line">Photography</p></section><section class="slide show reels" data-show="reels" aria-label="Social &amp; content"><div class="panes" tabindex="0" role="button" aria-label="Next work"></div><div class="under"><span class="tap">Tap for more</span><div class="bars"></div></div><p class="line">Social &amp; content</p></section><section class="slide show design" data-show="design" aria-label="Creative design"><div class="panes" tabindex="0" role="button" aria-label="Next work"></div><div class="under"><span class="tap">Tap for more</span><div class="bars"></div></div><p class="line">Creative design</p></section><section class="slide show design brand" data-show="brand" aria-label="Branding &amp; print"><div class="panes" tabindex="0" role="button" aria-label="Next work"></div><div class="under"><span class="tap">Tap for more</span><div class="bars"></div></div><p class="line">Branding &amp; print</p></section><section class="slide uxs" data-sec="ux" aria-label="UX/UI"><div class="ux flow cur"><div class="stage" tabindex="0" role="button" aria-label="Next screen"><div class="tilt"><div class="phone"><img src="../media/waggo/onboarding.jpg" alt="Welcome" draggable="false" class="on"><img src="../media/waggo/home.jpg" alt="Home" draggable="false"><img src="../media/waggo/lostreport.jpg" alt="Report a lost dog" draggable="false"><img src="../media/waggo/lostactive.jpg" alt="Match found" draggable="false"><img src="../media/waggo/community.jpg" alt="Volunteer community" draggable="false"><img src="../media/waggo/reunited.jpg" alt="Back home" draggable="false"></div><span class="hint" aria-hidden="true"><svg viewBox="0 0 48 24"><path d="M12 5 5 12l7 7M36 5l7 7-7 7M6 12h36"/></svg>Swipe</span></div></div><div class="cta"><span>Swipe or tap</span><div class="row"><a href="waggo.html">View case</a></div></div></div><div class="ux swipe"><div class="stage" tabindex="0" role="button" aria-label="Next screen"><div class="deck"><img src="../media/vidit/10-discover.jpg" alt="Discover" draggable="false"><img src="../media/vidit/12-match.jpg" alt="Match" draggable="false"><img src="../media/vidit/14-chat.jpg" alt="Chat" draggable="false"><img src="../media/vidit/18-call.jpg" alt="Video call" draggable="false"></div></div><div class="cta"><span>Swipe or tap</span><div class="row"><a href="vidit.html">View case</a></div></div></div><div class="ux desk"><div class="stage" tabindex="0" role="button" aria-label="Next screen"><div class="win"><div class="barw" aria-hidden="true"><i></i><i></i><i></i></div><div class="view"><div class="pan"><img src="../media/crop2/find.jpg" alt="Search screen" draggable="false" class="on"><img src="../media/crop2/filters.jpg" alt="Filters screen" draggable="false"><img src="../media/cs/farm.jpg" alt="Farm screen" draggable="false"><img src="../media/cs/vendor.jpg" alt="Supplier screen" draggable="false"></div></div></div></div><div class="cta"><span>Swipe or tap</span><div class="row"><a href="croptimize.html">View case</a></div></div></div><div class="under"><div class="bars"></div></div><p class="line">UX/UI</p></section><section class="slide end" aria-label="About us"><h2>Want to hear a bit about us?</h2><button type="button" id="more">Tell me more</button><p>Keep scrolling to see the work again</p></section><section class="slide show photo" data-show="photo" aria-label="Photography" id="again" aria-hidden="true" inert><div class="panes" tabindex="0" role="button" aria-label="Next work"></div><div class="under"><span class="tap">Tap for more</span><div class="bars"></div></div><p class="line">Photography</p></section></main>
 <div id="panel"><div>
 <h1>Design, social, photography and UX/UI for businesses and people who want things to look like them.</h1>
 <section><h2>What we do</h2><ul><li><strong>Creative design</strong><span>Logos, visual identity, print and packaging.</span></li><li><strong>Social</strong><span>Feed design, content planning, posts and stories.</span></li><li><strong>Photography</strong><span>Product, business and event photography.</span></li><li><strong>UX/UI</strong><span>Websites, landing pages and apps.</span></li><li><strong>…and stuff</strong><span>Something that does not fit a box? That is the fun part.</span></li></ul></section>
@@ -162,49 +160,38 @@ const shows=[...reel.querySelectorAll('.show')].map(el=>{
 wide.addEventListener('change',()=>shows.forEach(o=>o.go(0)));tone();
 const io=new IntersectionObserver(es=>es.forEach(e=>{const o=shows.find(x=>x.el===e.target);o.seen=e.intersectionRatio>=.6;o.sync()}),{root:reel,threshold:[0,.6]});shows.forEach(o=>io.observe(o.el));
 
-/* UX/UI: three projects on one screen (side by side on wide screens) */
-const auto=new Map();function cover(el,next){auto.set(el,next)}
-document.querySelectorAll('.flow').forEach(el=>{const phone=el.querySelector('.phone'),im=[...phone.querySelectorAll('img')],d=[...el.querySelectorAll('.dots i')];let i=0,x0=null,dx=0;
-const place=off=>im.forEach((x,k)=>x.style.transform=`translateX(calc(${(k-i)*100}% + ${off||0}px))`);
-const go=k=>{i=(k+im.length)%im.length;place();d.forEach((x,k)=>x.classList.toggle('on',k===i))};
-el.restart=()=>{delete el.dataset.touched;go(0)};
-phone.onpointerdown=e=>{x0=e.clientX;dx=0;phone.setPointerCapture(e.pointerId)};
-phone.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;if(Math.abs(dx)>8){el.dataset.touched=1;phone.classList.add('drag');place((i===0&&dx>0)||(i===im.length-1&&dx<0)?dx/4:dx)}};
-const end=cancel=>{if(x0===null)return;x0=null;phone.classList.remove('drag');if(!cancel&&Math.abs(dx)>40)go(Math.max(0,Math.min(im.length-1,i-Math.sign(dx))));else place()};
-phone.onpointerup=()=>end(false);phone.onpointercancel=()=>end(true);
-phone.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='Enter'||e.key===' '){e.preventDefault();el.dataset.touched=1;go(i+1)}if(e.key==='ArrowLeft'){el.dataset.touched=1;go(i-1)}};
-go(0);cover(el,()=>go(i+1))});
-
-document.querySelectorAll('.swipe').forEach(el=>{const deck=el.querySelector('.deck'),q=[...deck.children];let x0=null,dx=0,busy=false;
-const lay=()=>q.forEach((c,k)=>{c.style.zIndex=q.length-k;c.style.opacity=k>2?0:1;c.style.filter=k?`brightness(${1-k*.18})`:'';c.style.transform=k?`translateX(${k*14}px) rotate(${k*4}deg) scale(${1-k*.04})`:''});
-const fly=dir=>{if(busy)return;busy=true;const c=q[0];c.style.transform=`translateX(${dir*130}%) rotate(${dir*16}deg)`;c.style.opacity=0;setTimeout(()=>{q.push(q.shift());lay();busy=false},300)};
-deck.onpointerdown=e=>{x0=e.clientX;dx=0;el.dataset.touched=1;deck.setPointerCapture(e.pointerId)};
-deck.onpointermove=e=>{if(x0===null||busy)return;dx=e.clientX-x0;q[0].style.transition='none';q[0].style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`};
-const end=cancel=>{if(x0===null)return;x0=null;q[0].style.transition='';if(cancel)lay();else if(Math.abs(dx)>60)fly(Math.sign(dx));else if(Math.abs(dx)<6)fly(1);else lay()};
-deck.onpointerup=()=>end(false);deck.onpointercancel=()=>end(true);
-deck.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.dataset.touched=1;fly(1)}};
-lay();cover(el,()=>fly(1))});
-
-document.querySelectorAll('.desk').forEach(el=>{const im=[...el.querySelectorAll('.pan img')],b=[...el.querySelectorAll('.tabs button')],pan=el.querySelector('.pan');let i=0,drag=null;
-const show=k=>{i=k;im.forEach((x,n)=>x.classList.toggle('on',n===k));b.forEach((x,n)=>x.setAttribute('aria-pressed',n===k));pan.scrollLeft=0;bar()};
-const thumb=el.querySelector('.track-x i');function bar(){const w=pan.scrollWidth||1;thumb.style.width=pan.clientWidth/w*100+'%';thumb.style.marginLeft=pan.scrollLeft/w*100+'%'}
-pan.addEventListener('scroll',bar,{passive:true});im.forEach(x=>x.addEventListener('load',bar));addEventListener('resize',bar);bar();
-b.forEach((x,k)=>x.onclick=()=>{el.dataset.touched=1;show(k)});
-pan.addEventListener('pointerdown',e=>{el.dataset.touched=1;if(e.pointerType==='mouse'){drag=e.clientX+pan.scrollLeft;pan.setPointerCapture(e.pointerId);e.preventDefault()}});
-pan.onpointermove=e=>{if(drag!==null)pan.scrollLeft=drag-e.clientX};pan.onpointerup=pan.onpointercancel=()=>drag=null;pan.style.cursor='grab';
-cover(el,()=>{pan.scrollTo({left:90,behavior:'smooth'});setTimeout(()=>{if(!el.dataset.touched)pan.scrollTo({left:0,behavior:'smooth'})},1100)})});
-
-
-const uxs=reel.querySelector('.uxs'),projects=[...uxs.querySelectorAll('.ux')],ubars=[...uxs.querySelectorAll('.under button')];
-let cur=0,uxSeen=false;
-const TIME=[13,10,10];
+/* UX/UI: same story player as the other sections. Phone: one run through all three projects. Wide screens: one run per column. */
+const uxs=reel.querySelector('.uxs'),projects=[...uxs.querySelectorAll('.ux')];
+const screens=projects.map(el=>[...el.querySelectorAll('.phone img,.deck img,.pan img')]);
+const draw=[
+ i=>screens[0].forEach((x,k)=>x.style.transform=`translateX(${(k-i)*100}%)`),
+ i=>{const L=screens[1].length;screens[1].forEach((c,n)=>{const k=(n-i+L)%L,gone=k===L-1;c.style.zIndex=gone?L+1:L-k;c.style.opacity=gone?0:1;c.style.filter=!gone&&k?`brightness(${1-k*.18})`:'';c.style.transform=gone?'translateX(-130%) rotate(-16deg)':k?`translateX(${k*14}px) rotate(${k*4}deg) scale(${1-k*.04})`:''})},
+ i=>{screens[2].forEach(x=>x.classList.remove('on'));void uxs.offsetWidth;screens[2][i].classList.add('on')}];   /* re-adding restarts the sideways look */
+const TIME=[2.8,2.8,4];
+let players=[],uxSeen=false;
 const uxSync=()=>uxs.classList.toggle('run',uxSeen&&!paused());
-function bar(){ubars.forEach((b,k)=>{b.className=k===cur?'on'+(still?' static':''):k<cur?'done':'';b.innerHTML='';if(k===cur&&!still){const f=document.createElement('i');f.style.animationDuration=TIME[k]+'s';f.onanimationend=()=>project(cur+1);b.appendChild(f)}})}
-function project(n){cur=(n+3)%3;projects.forEach((x,k)=>x.classList.toggle('cur',k===cur));delete projects[cur].dataset.touched;if(projects[cur].restart)projects[cur].restart();bar()}
-ubars.forEach((b,k)=>b.onclick=()=>project(k));uxs.querySelectorAll('.nextp').forEach(b=>b.onclick=()=>project(cur+1));project(0);
-uxs.querySelectorAll('.stage,.tabs').forEach(x=>x.addEventListener('pointerup',()=>bar()));   /* touching gives the full time again */
-new IntersectionObserver(es=>es.forEach(e=>{const now=e.intersectionRatio>=.6;if(now&&!uxSeen){projects.forEach(x=>{delete x.dataset.touched;if(x.restart)x.restart()});project(0)}uxSeen=now;uxSync()}),{root:reel,threshold:[0,.6]}).observe(uxs);
-setInterval(()=>{if(still||!uxSeen||paused())return;(wide.matches?projects:[projects[cur]]).forEach(el=>{if(!el.dataset.touched)auto.get(el)()})},2000);
+function player(bars,which){
+ const list=which.flatMap(p=>screens[p].map((x,i)=>({p,i})));
+ const o={at:0,go(n){o.at=(n+list.length)%list.length;const{p,i}=list[o.at];
+  if(which.length>1)projects.forEach((x,k)=>x.classList.toggle('cur',k===p));
+  draw[p](i);
+  bars.innerHTML='';list.forEach((s,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Screen '+(k+1));b.className=k<o.at?'done':k===o.at?'on'+(still?' static':''):'';
+   if(k===o.at&&!still){const f=document.createElement('i');f.style.animationDuration=TIME[p]+'s';f.onanimationend=()=>o.go(o.at+1);b.appendChild(f)}b.onclick=()=>{uxs.classList.add('used');o.go(k)};bars.appendChild(b)})}};
+ which.forEach(p=>{const st=projects[p].querySelector('.stage');let x0=null,y0=0;
+  const step=d=>{uxs.classList.add('used');o.go(o.at+d)};
+  st.onpointerdown=e=>{x0=e.clientX;y0=e.clientY};st.onpointercancel=()=>x0=null;
+  st.onpointerup=e=>{if(x0===null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;
+   if(Math.abs(dx)>30&&Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1);
+   else if(Math.abs(dx)<8&&Math.abs(dy)<8){const r=st.getBoundingClientRect();step(e.clientX-r.left<r.width*.3?-1:1)}};
+  st.onkeydown=e=>{if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft')step(-1)}});
+ return o}
+function build(){
+ projects.forEach((x,k)=>{x.querySelector(':scope>.under')?.remove();x.classList.toggle('cur',k===0);draw[k](0)});
+ const main=uxs.querySelector(':scope>.under .bars');main.innerHTML='';
+ players=wide.matches?projects.map((x,k)=>{const u=document.createElement('div');u.className='under';const b=document.createElement('div');b.className='bars';b.style.width='min(300px,80%)';u.appendChild(b);x.appendChild(u);return player(b,[k])}):[player(main,[0,1,2])];
+ players.forEach(o=>o.go(0))}
+build();wide.addEventListener('change',build);
+new IntersectionObserver(es=>es.forEach(e=>{const now=e.intersectionRatio>=.6;if(now&&!uxSeen)players.forEach(o=>o.go(0));uxSeen=now;uxSync()}),{root:reel,threshold:[0,.6]}).observe(uxs);
 
 /* info panel and section menu */
 function refresh(){shows.forEach(o=>o.sync());uxSync()}
