@@ -20,6 +20,7 @@ a{color:inherit;text-decoration:none}
 
 /* site header (same as the rest of the portfolio) */
 header.nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);background:#ffffffe0;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:13px}
+.prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:40;background:linear-gradient(90deg,#FF7A5C,#F2416F)}
 header.nav a{color:var(--pink)}
 
 /* phone + autoplay prototype */
@@ -182,6 +183,7 @@ footer{padding:40px var(--pad) 56px;max-width:1240px;margin:0 auto;display:flex;
 </style>
 </head>
 <body>
+<div class="prog" id="prog"></div>
 <header class="nav"><a href="index.html#ux">← Stav Sharon</a><span>Vidit</span></header>
 
 <header class="hero">
@@ -457,5 +459,6 @@ document.querySelectorAll('.play').forEach(ph=>{
  new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?start():stop()),{threshold:.3}).observe(ph);
 });
 </script>
+<script>(()=>{const p=document.getElementById("prog");addEventListener("scroll",()=>{const h=document.documentElement;p.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"},{passive:true})})()</script>
 </body>
 </html>

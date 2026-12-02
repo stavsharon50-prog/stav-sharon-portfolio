@@ -20,6 +20,7 @@ a{color:inherit;text-decoration:none}
 
 /* site header (same as the rest of the portfolio) */
 header.nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);background:#ffffffe0;backdrop-filter:blur(10px);border-bottom:1px solid #0d3a2d14;font-family:var(--mono);font-size:13px}
+.prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:40;background:linear-gradient(90deg,#2f7a5c,#c5e17a)}
 header.nav a{color:var(--acc)}
 
 /* hero */
@@ -181,6 +182,7 @@ footer{padding:40px var(--pad) 56px;max-width:1240px;margin:0 auto;display:flex;
 </head>
 <body>
 
+<div class="prog" id="prog"></div>
 <header class="nav"><a href="index.html#ux">← Stav Sharon</a><span>Croptimize</span></header>
 
 <header class="hero">
@@ -424,5 +426,6 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
 document.querySelectorAll('video').forEach(v=>vo.observe(v));
 </script>
+<script>(()=>{const p=document.getElementById("prog");addEventListener("scroll",()=>{const h=document.documentElement;p.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"},{passive:true})})()</script>
 </body>
 </html>
