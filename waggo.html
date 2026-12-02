@@ -34,13 +34,8 @@ h2{font-family:var(--head);font-weight:700;font-size:clamp(34px,4.4vw,54px);line
 .phone .scr-in{position:relative}
 .phone .scr-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .45s ease}
 .phone .scr-in img.on{opacity:1}
-.live{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .45s ease;overflow:visible}
-.live.on{opacity:1}
-.live .rg{fill:none;stroke:#111;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:lring 2.4s ease-out infinite}
-.live .rg+.rg{animation-delay:1.2s}
-.live .gd{fill:#34C759;animation:lblink 1.4s ease-in-out infinite}
-@keyframes lring{0%{transform:scale(.75);opacity:.9}100%{transform:scale(1.35);opacity:0}}
-@keyframes lblink{0%,100%{opacity:1}50%{opacity:.25}}
+.phone .scr-in .live{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;pointer-events:none;opacity:0;transition:opacity .45s ease}
+.phone .scr-in .live.on{opacity:1}
 
 .rv{opacity:0;transform:translateY(28px);transition:opacity .85s cubic-bezier(.2,.8,.2,1),transform .85s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -365,7 +360,7 @@ footer{padding:36px var(--pad) 52px;max-width:1240px;margin:0 auto;display:flex;
  <div class="story rev" data-story>
   <div class="beats">
    <div class="beat" data-img="lostreport"><span class="no">Minute 1</span><h3>Two short steps</h3><p>Photos first, then only the details that matter. A dog profile saved in advance makes it one tap.</p><span class="tag">4 of 5 owners would set one up</span><img class="mshot phone" src="media/waggo/lostreport.jpg" alt=""></div>
-   <div class="beat" data-img="lostactive"><span class="no">Hour 1</span><h3>First thing: is there a match?</h3><p>Just like for a finder, the screen opens with the answer: a possible match with a way to reach whoever found the dog, or a clear "no match yet". Then sightings, a ready-made poster, and one button for the moment the dog is back.</p><span class="tag">Built for "I didn't know what to do first"</span><div class="mshot phone"><div class="scr-in"><img class="on" src="media/waggo/lostactive.jpg" alt=""><svg class="live on" viewBox="0 0 390 844" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><circle class="rg" cx="340" cy="110" r="29"/><circle class="rg" cx="340" cy="110" r="29"/><circle class="gd" cx="339" cy="184.5" r="4"/><circle class="gd" cx="120.6" cy="44" r="4.5"/></svg></div></div></div>
+   <div class="beat" data-img="lostactive"><span class="no">Hour 1</span><h3>First thing: is there a match?</h3><p>Just like for a finder, the screen opens with the answer: a possible match with a way to reach whoever found the dog, or a clear "no match yet". Then sightings, a ready-made poster, and one button for the moment the dog is back.</p><span class="tag">Built for "I didn't know what to do first"</span><div class="mshot phone"><div class="scr-in"><img class="on" src="media/waggo/lostactive.jpg" alt=""><video class="live on" src="media/waggo/lostactive.mp4" muted autoplay loop playsinline preload="auto" aria-hidden="true"></video></div></div></div>
    <div class="beat" data-img="chat"><span class="no">Hour 3</span><h3>Sightings, safely</h3><p>People who spotted the dog write in a secure chat, with photos, without anyone sharing a phone number.</p><span class="tag">Private by default</span><img class="mshot phone" src="media/waggo/chat.jpg" alt=""></div>
   </div>
   <div class="stick"><div class="phone"><div class="scr-in"></div></div></div>
@@ -464,8 +459,8 @@ so.observe(document.getElementById('stats'));
 document.querySelectorAll('.choice').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('.choice').forEach(x=>x.classList.toggle('on',x===c))}));
 
 /* phone with crossfading screens */
-const LIVE={lostactive:'<svg class="live" viewBox="0 0 390 844" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><circle class="rg" cx="340" cy="110" r="29"/><circle class="rg" cx="340" cy="110" r="29"/><circle class="gd" cx="339" cy="184.5" r="4"/><circle class="gd" cx="120.6" cy="44" r="4.5"/></svg>'};
-function screens(el,keys){keys.forEach(k=>{const im=new Image();im.src=M+k+'.jpg';im.alt='';im.dataset.k=k;el.appendChild(im);if(LIVE[k]){const t=document.createElement('template');t.innerHTML=LIVE[k];const d=t.content.firstChild;d.dataset.k=k;el.appendChild(d)}});return k=>el.querySelectorAll('[data-k]').forEach(im=>im.classList.toggle('on',im.dataset.k===k))}
+const LIVE={lostactive:'<video class="live" src="media/waggo/lostactive.mp4" muted autoplay loop playsinline preload="auto" aria-hidden="true"></video>'};
+function screens(el,keys){keys.forEach(k=>{const im=new Image();im.src=M+k+'.jpg';im.alt='';im.dataset.k=k;el.appendChild(im);if(LIVE[k]){const t=document.createElement('template');t.innerHTML=LIVE[k];const d=t.content.firstChild;d.dataset.k=k;d.muted=true;el.appendChild(d);d.play&&d.play().catch(()=>{})}});return k=>el.querySelectorAll('[data-k]').forEach(im=>im.classList.toggle('on',im.dataset.k===k))}
 
 /* scrollytelling */
 document.querySelectorAll('[data-story]').forEach(st=>{
