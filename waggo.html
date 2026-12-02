@@ -209,12 +209,11 @@ background:linear-gradient(150deg,rgba(233,229,247,.9),rgba(244,237,244,.9) 55%,
 @media(max-width:600px){.posters{flex-direction:column;align-items:center}.posters .f img,.posters .s img{width:86vw}}
 
 /* QR */
-.qr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);max-width:920px;margin:40px auto 0;align-items:end}
-.qr .scr:nth-child(2){transform:translateY(-26px)}
-.qr .scr:nth-child(1) .phone{transform:rotate(-3deg)}.qr .scr:nth-child(3) .phone{transform:rotate(3deg)}
+.qr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,48px);max-width:620px;margin:40px auto 0;align-items:end}
+.qr .scr:nth-child(1) .phone{transform:rotate(-3deg)}.qr .scr:nth-child(2) .phone{transform:rotate(3deg)}
 .pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:34px}
 .pills span{border-radius:999px;padding:11px 18px;font-size:15px;font-weight:600}
-@media(max-width:760px){.qr{grid-template-columns:1fr 1fr}.qr .scr:nth-child(2){transform:none}}
+
 
 .learn{border-radius:34px;padding:clamp(28px,5vw,52px)}
 .learn .two{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:22px}
@@ -341,7 +340,7 @@ footer{padding:36px var(--pad) 52px;max-width:1240px;margin:0 auto;display:flex;
 
 <section id="prototype"><div class="w">
  <div class="rv"><div class="lbl">07 · Try it yourself</div><h2>What if there's no match?</h2>
- <p class="lead">Tap through the finder's flow, with a match and without one. The pulsing ring shows where to tap.</p></div>
+ <p class="lead">Tap through the finder's flow, with a match and without one. Without a match, the finder stays with the dog and gets it scanned for a chip. The pulsing ring shows where to tap.</p></div>
  <div class="proto rv">
   <div>
    <div class="tabs glass" role="tablist"><button data-path="match" role="tab">There's a match</button><button class="on" data-path="nomatch" role="tab">No match yet</button></div>
@@ -419,7 +418,6 @@ footer{padding:36px var(--pad) 52px;max-width:1240px;margin:0 auto;display:flex;
  <div class="qr st">
   <div class="scr"><div class="phone"><img src="media/waggo/tagorder.jpg" alt="" loading="lazy"></div><h5>Order a tag</h5><p>Linked to the dog's profile</p></div>
   <div class="scr"><div class="phone"><img src="media/waggo/taglost.jpg" alt="" loading="lazy"></div><h5>Scanned while lost</h5><p>Call the owner in one tap</p></div>
-  <div class="scr"><div class="phone"><img src="media/waggo/taghome.jpg" alt="" loading="lazy"></div><h5>Scanned at any time</h5><p>"Hi, I'm Bono. Help me get home"</p></div>
  </div>
  <div class="pills st"><span class="glass">Next: usability testing of the "found a dog" flow</span><span class="glass">A wider survey and interviews</span><span class="glass">A pilot with volunteers in one area</span></div>
 </div></section>
@@ -477,7 +475,7 @@ document.querySelectorAll('[data-story]').forEach(st=>{
 
 /* prototype */
 const P={match:[['scan','Photograph the dog','One shutter button',50,81],['foundnow','There\'s a match','Call the owner',51,47],['verify','Verify ownership','Before handover',50,88],['reunited','Home again','Everyone hears about it',50,86]],
-nomatch:[['scan','Photograph the dog','One shutter button',50,81],['foundnownomatch','No match right now','Pick what you can do',50,30],['chipnearby','Chip scan','Step one, chip or no chip',72,93],['helpsearching','Finding a volunteer','When you can\'t stay',50,93]]};
+nomatch:[['scan','Photograph the dog','One shutter button',50,81],['foundnownomatch','No match right now','"I can stay with him"',50,30],['chipnearby','Chip scan','I can stay: scan at a vet nearby',72,93],['scanresult','Chip found','The owner is notified right away',50,88]]};
 let path='nomatch',i=0;
 const pshow=screens(document.getElementById('pscreen'),[...new Set(Object.values(P).flat().map(x=>x[0]))]);
 const steps=document.getElementById('steps'),tap=document.getElementById('tap');
