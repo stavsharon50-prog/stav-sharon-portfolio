@@ -18,26 +18,95 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{colo
 #panel>div{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
 h1{font-size:clamp(28px,5vw,40px);line-height:1.2}h2{font:400 13px 'Space Mono',monospace;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px}
 ul,ol{list-style:none}li{display:flex;flex-direction:column;padding:12px 0;border-top:1px solid #FFF5D055}li strong{font-size:22px}
-.logos{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;background:#FFF5D0;border-radius:20px;padding:20px}.logos img{height:24px}
-.mail{align-self:flex-start;background:#FFF5D0;color:#0123FC;border-radius:99px;padding:14px 24px;font-weight:800;text-decoration:none}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.logos{overflow:hidden;padding:8px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;width:max-content;animation:roll 22s linear infinite}@keyframes roll{to{transform:translateX(-50%)}}
+.grp{display:flex;align-items:center}.grp img{height:28px;width:auto;max-width:none;margin-right:48px}.grp img.sm{height:19px}
+.contact{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.mail{background:#FFF5D0;color:#0123FC;border-radius:99px;padding:14px 24px;font-weight:800;text-decoration:none}
+.soc{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#FFF5D0;color:#0123FC;flex:none}
+.soc svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2}.soc .f{fill:currentColor;stroke:none}
+#social{position:fixed;z-index:6;right:12px;bottom:18px;display:flex;flex-direction:column;gap:10px}
+.steps{display:flex;flex-direction:column;gap:6px}
+.step{position:relative;overflow:hidden;border-radius:24px;transition:background .35s,color .35s}.step.on{background:#FFF5D0;color:#0123FC}
+.step button{display:flex;align-items:center;gap:16px;width:100%;padding:14px 20px;text-align:left}
+.step .n{font:400 14px 'Space Mono',monospace;width:20px}.step .t{font-size:clamp(26px,5vw,36px);font-weight:800;letter-spacing:-.02em;transition:transform .35s}
+.step:not(.on):hover{background:#FFF5D01a}.step:not(.on):hover .t{transform:translateX(8px)}
+.step .body{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s,visibility .4s}.step.on .body{grid-template-rows:1fr;visibility:visible}.step .body>div{overflow:hidden}
+.step p{padding:0 20px 24px 56px;font-size:17px;line-height:1.5}.step .body a{display:inline-flex;align-items:center;min-height:44px;margin:0 0 22px 56px;padding:0 22px;border-radius:99px;background:#0123FC;color:#FFF5D0;font-weight:700;text-decoration:none}
+.step .prog{position:absolute;left:20px;right:20px;bottom:9px;height:3px;border-radius:3px;background:#0123FC;transform:scaleX(0);transform-origin:left}
+.steps.auto .step.on .prog{animation:prog 4s linear forwards}@keyframes prog{to{transform:scaleX(1)}}
+.ux{display:flex;flex-direction:column;padding:92px 20px 74px;gap:14px}
+.flow{background:radial-gradient(circle at 50% 40%,#7d6fd8,#3d3288)}.swipe{background:radial-gradient(circle at 50% 40%,#c93a66,#4a1630)}.desk{background:radial-gradient(circle at 50% 40%,#2f7a5c,#0d3427)}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.tilt{flex:1;min-height:0;max-height:620px;display:flex;justify-content:center;transition:transform .25s}
+.phone,.deck{position:relative;aspect-ratio:645/1397;height:100%;max-width:100%}
+.phone{border:0;padding:0;border-radius:30px;overflow:hidden;box-shadow:0 30px 60px #0007;background:#fff}
+.phone img,.deck img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-select:none}
+.phone img{opacity:0;transform:translateX(24px);transition:opacity .4s,transform .4s}.phone img.on{opacity:1;transform:none}
+.dots{display:flex;gap:8px}.dots i{width:8px;height:8px;border-radius:99px;background:#FFF5D066;transition:width .3s,background .3s}.dots i.on{width:24px;background:#FFF5D0}
+.deck{flex:1;min-height:0;max-height:620px;height:auto;max-width:78%;touch-action:pan-y;cursor:grab}
+.deck img{border-radius:30px;box-shadow:0 20px 50px #0006;transition:transform .35s,opacity .35s;-webkit-user-drag:none}
+.win{width:100%;max-width:620px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 30px 60px #0007;display:flex;flex-direction:column;height:min(100% - 60px,440px)}
+.barw{display:flex;gap:6px;padding:10px 12px;background:#e9ece8}.barw i{width:9px;height:9px;border-radius:50%;background:#aeb6af}
+.pan{flex:1;min-height:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.pan img{display:none;height:100%;width:auto;max-width:none}.pan img.on{display:block}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.tabs button{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid #FFF5D0;font-size:14px;font-weight:600}.tabs button[aria-pressed=true]{background:#FFF5D0;color:#0d3427}
+.cta{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font:400 12px 'Space Mono',monospace;letter-spacing:.08em}
+.cta a{font:600 15px Outfit,sans-serif;letter-spacing:0;display:inline-flex;align-items:center;min-height:44px;padding:0 24px;border-radius:99px;border:1.5px solid #FFF5D0;text-decoration:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.logos{overflow-x:auto}}
 </style></head><body>
 <div class="top"><img src="logo-cream.png" alt="&amp;stuff creative"></div>
 <a id="all" href="../index.html#work">All work</a>
 <button type="button" id="info" aria-label="About &amp;stuff" aria-expanded="false">i</button>
-<main id="reel"><section class="slide" aria-label="Social"><video muted loop playsinline preload="auto" poster="../../media/w13.jpg" src="../../media/w13.mp4"></video><p class="line">Social</p></section><section class="slide" aria-label="Reels"><video muted loop playsinline preload="auto" poster="../../media/r05.jpg" src="../../media/rp05.mp4"></video><p class="line">Reels</p></section><section class="slide" aria-label="Social"><video muted loop playsinline preload="auto" poster="../../media/w14.jpg" src="../../media/w14.mp4"></video><p class="line">Social</p></section><section class="slide" aria-label="Reels"><video muted loop playsinline preload="metadata" poster="../../media/r01.jpg" src="../../media/rp01.mp4"></video><p class="line">Reels</p></section><section class="slide" aria-label="Social"><video muted loop playsinline preload="metadata" poster="../../media/w02.jpg" src="../../media/w02.mp4"></video><p class="line">Social</p></section><section class="slide" aria-label="Reels"><video muted loop playsinline preload="metadata" poster="../../media/r02.jpg" src="../../media/r02.mp4"></video><p class="line">Reels</p></section></main>
+<main id="reel"><section class="slide" aria-label="Photography"><video muted loop playsinline preload="auto" poster="../../media/w13.jpg" src="../../media/w13.mp4"></video><p class="line">Photography</p></section><section class="slide" aria-label="Reels"><video muted loop playsinline preload="auto" poster="../../media/r05.jpg" src="../../media/rp05.mp4"></video><p class="line">Reels</p></section><section class="slide ux flow" aria-label="UX/UI"><div class="stage"><div class="tilt"><button type="button" class="phone" aria-label="Next screen"><img src="../../media/waggo/home.jpg" alt="Lost dogs feed" draggable="false" class="on"><img src="../../media/waggo/scan.jpg" alt="Photo scan" draggable="false"><img src="../../media/waggo/lostactive.jpg" alt="Active search" draggable="false"><img src="../../media/waggo/reunited.jpg" alt="Reunited" draggable="false"></button></div><div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div></div><div class="cta"><span>Tap the screen</span><a href="../waggo.html">View case</a></div><p class="line">UX/UI</p></section><section class="slide" aria-label="Photography"><video muted loop playsinline preload="metadata" poster="../../media/w02.jpg" src="../../media/w02.mp4"></video><p class="line">Photography</p></section><section class="slide" aria-label="Reels"><video muted loop playsinline preload="metadata" poster="../../media/r01.jpg" src="../../media/rp01.mp4"></video><p class="line">Reels</p></section><section class="slide ux swipe" aria-label="UX/UI"><div class="stage"><div class="deck" tabindex="0" role="button" aria-label="Next screen"><img src="../../media/vidit/10-discover.jpg" alt="Discover" draggable="false"><img src="../../media/vidit/12-match.jpg" alt="Match" draggable="false"><img src="../../media/vidit/14-chat.jpg" alt="Chat" draggable="false"><img src="../../media/vidit/18-call.jpg" alt="Video call" draggable="false"></div></div><div class="cta"><span>Swipe the screens</span><a href="../vidit.html">View case</a></div><p class="line">UX/UI</p></section><section class="slide" aria-label="Social"><video muted loop playsinline preload="metadata" poster="../../media/w14.jpg" src="../../media/w14.mp4"></video><p class="line">Social</p></section><section class="slide" aria-label="Reels"><video muted loop playsinline preload="metadata" poster="../../media/r02.jpg" src="../../media/r02.mp4"></video><p class="line">Reels</p></section><section class="slide ux desk" aria-label="UX/UI"><div class="stage"><div class="win"><div class="barw" aria-hidden="true"><i></i><i></i><i></i></div><div class="pan"><img src="../../media/crop2/find.jpg" alt="Search screen" draggable="false" class="on"><img src="../../media/crop2/filters.jpg" alt="Filters screen" draggable="false"><img src="../../media/cs/farm.jpg" alt="Farm screen" draggable="false"><img src="../../media/cs/vendor.jpg" alt="Supplier screen" draggable="false"></div></div><div class="tabs"><button type="button" aria-pressed="true">Search</button><button type="button" aria-pressed="false">Filters</button><button type="button" aria-pressed="false">Farm</button><button type="button" aria-pressed="false">Supplier</button></div></div><div class="cta"><span>Drag sideways to look around</span><a href="../croptimize.html">View case</a></div><p class="line">UX/UI</p></section></main>
+<div id="social"><a class="soc" href="https://www.instagram.com/andstuff_____/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.2" class="f"/></svg></a></div>
 <div id="panel"><div>
 <h1>Design, social, photography and UX/UI for businesses and people who want things to look like them.</h1>
 <section><h2>What we do</h2><ul><li><strong>Creative design</strong><span>Logos, visual identity, print and packaging.</span></li><li><strong>Social</strong><span>Feed design, content planning, posts and stories.</span></li><li><strong>Photography</strong><span>Product, business and event photography.</span></li><li><strong>UX/UI</strong><span>Websites, landing pages and apps.</span></li><li><strong>…and stuff</strong><span>Something that does not fit a box? That is the fun part.</span></li></ul></section>
-<section><h2>How it works</h2><ol><li><strong>1 · Say hi</strong><span>Tell us about your business or idea.</span></li><li><strong>2 · Shape it</strong><span>We agree on direction, scope, timeline and price.</span></li><li><strong>3 · Make it</strong><span>Design or shoot, share drafts, refine.</span></li><li><strong>4 · Ship it</strong><span>You get the final files, ready to use.</span></li></ol></section>
-<section><h2>Worked with us</h2><div class="logos"><img src="../c1.png" alt="yad2"><img src="../c2.png" alt="AIG"><img src="../c3.png" alt="NMC Live"><img src="../c4.png" alt="Slimz"><img src="../c5.png" alt="Paradiso"><img src="../c6.png" alt="OBI"><img src="../c7.png" alt="Café Europa"><img src="../c8.png" alt="A.K.A."></div></section>
-<section><h2>Got stuff in mind?</h2><a class="mail" href="mailto:stavsharon50@gmail.com">stavsharon50@gmail.com</a></section>
+<section><h2>How it works</h2><div class="steps"><div class="step on"><button type="button" aria-expanded="true"><span class="n">1</span><span class="t">Say hi</span></button><div class="body"><div><p>Tell us about your business or idea.</p></div></div><span class="prog" aria-hidden="true"></span></div><div class="step"><button type="button" aria-expanded="false"><span class="n">2</span><span class="t">Shape it</span></button><div class="body"><div><p>We agree on direction, scope, timeline and price.</p></div></div><span class="prog" aria-hidden="true"></span></div><div class="step"><button type="button" aria-expanded="false"><span class="n">3</span><span class="t">Make it</span></button><div class="body"><div><p>Design or shoot, share drafts, refine.</p></div></div><span class="prog" aria-hidden="true"></span></div><div class="step"><button type="button" aria-expanded="false"><span class="n">4</span><span class="t">Ship it</span></button><div class="body"><div><p>You get the final files, ready to use.</p><a href="mailto:stavsharon50@gmail.com">Start a project</a></div></div><span class="prog" aria-hidden="true"></span></div></div></section>
+<section><h2>Worked with us</h2><div class="logos"><div class="track"><div class="grp"><img src="c1.png" alt="yad2"><img src="c2.png" alt="AIG"><img src="c3.png" alt="NMC Live"><img src="c4.png" alt="Slimz"><img src="c5.png" alt="Paradiso"><img src="c6.png" alt="OBI"><img src="c7.png" alt="Café Europa"><img src="c8.png" alt="A.K.A." class="sm"></div><div class="grp" aria-hidden="true"><img src="c1.png" alt=""><img src="c2.png" alt=""><img src="c3.png" alt=""><img src="c4.png" alt=""><img src="c5.png" alt=""><img src="c6.png" alt=""><img src="c7.png" alt=""><img src="c8.png" alt="" class="sm"></div></div></div></section>
+<section><h2>Got stuff in mind?</h2><div class="contact"><a class="mail" href="mailto:stavsharon50@gmail.com">stavsharon50@gmail.com</a><a class="soc" href="https://www.instagram.com/andstuff_____/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.2" class="f"/></svg></a></div></section>
 </div></div>
 <script>
 const reel=document.getElementById('reel'),vids=[...reel.querySelectorAll('video')],seen=new Set();
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.intersectionRatio>=.6){seen.add(v);v.play().catch(()=>{})}else{seen.delete(v);v.pause()}}),{root:reel,threshold:[0,.6]});vids.forEach(v=>io.observe(v));
-const info=document.getElementById('info'),panel=document.getElementById('panel');
-function toggle(on){panel.classList.toggle('on',on);info.textContent=on?'✕':'i';info.setAttribute('aria-expanded',on);info.setAttribute('aria-label',on?'Close':'About &stuff');seen.forEach(v=>on?v.pause():v.play().catch(()=>{}))}
+const social=document.getElementById('social'),info=document.getElementById('info'),panel=document.getElementById('panel');
+function toggle(on){panel.classList.toggle('on',on);info.textContent=on?'✕':'i';info.setAttribute('aria-expanded',on);info.setAttribute('aria-label',on?'Close':'About &stuff');seen.forEach(v=>on?v.pause():v.play().catch(()=>{}));social.hidden=on;stepper(on)}
 info.onclick=()=>toggle(!panel.classList.contains('on'));
 addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false);if(e.key==='ArrowDown')reel.scrollBy({top:reel.clientHeight,behavior:'smooth'});if(e.key==='ArrowUp')reel.scrollBy({top:-reel.clientHeight,behavior:'smooth'})});
+
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const box=document.querySelector('.steps'),all=[...box.querySelectorAll('.step')];
+function pick(i){all.forEach((s,k)=>{s.classList.toggle('on',k===i);s.querySelector('button').setAttribute('aria-expanded',k===i)})}
+all.forEach((s,i)=>{s.querySelector('button').onclick=()=>{touched=true;box.classList.remove('auto');pick(i)};s.querySelector('.prog').addEventListener('animationend',()=>pick((i+1)%all.length))});
+let touched=false;new IntersectionObserver(es=>es.forEach(e=>box.classList.toggle('auto',e.isIntersecting&&panel.classList.contains('on')&&!touched&&!still)),{threshold:.5}).observe(box);
+function stepper(on){if(on){touched=false;pick(0)}else box.classList.remove('auto')}
+
+/* UX covers: auto-play until the visitor touches them */
+const live=new Set(),auto=new Map();
+const io2=new IntersectionObserver(es=>es.forEach(e=>e.intersectionRatio>=.6?live.add(e.target):live.delete(e.target)),{root:reel,threshold:[0,.6]});
+function cover(el,next){io2.observe(el);auto.set(el,next)}
+setInterval(()=>{if(still||panel.classList.contains('on'))return;live.forEach(el=>{if(!el.dataset.touched)auto.get(el)()})},2600);
+
+document.querySelectorAll('.flow').forEach(el=>{const im=[...el.querySelectorAll('.phone img')],d=[...el.querySelectorAll('.dots i')],t=el.querySelector('.tilt');let i=0;
+const next=()=>{i=(i+1)%im.length;im.forEach((x,k)=>x.classList.toggle('on',k===i));d.forEach((x,k)=>x.classList.toggle('on',k===i))};
+el.querySelector('.phone').onclick=()=>{el.dataset.touched=1;next()};
+el.onpointermove=e=>{if(still||e.pointerType!=='mouse')return;const r=el.getBoundingClientRect();t.style.transform=`perspective(900px) rotateY(${((e.clientX-r.left)/r.width-.5)*14}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*10}deg)`};
+el.onpointerleave=()=>t.style.transform='';cover(el,next)});
+
+document.querySelectorAll('.swipe').forEach(el=>{const deck=el.querySelector('.deck'),q=[...deck.children];let x0=null,dx=0,busy=false;
+const lay=()=>q.forEach((c,k)=>{c.style.zIndex=q.length-k;c.style.opacity=k>2?0:1;c.style.filter=k?`brightness(${1-k*.18})`:'';c.style.transform=k?`translateX(${k*14}px) rotate(${k*4}deg) scale(${1-k*.04})`:''});
+const fly=dir=>{if(busy)return;busy=true;const c=q[0];c.style.transform=`translateX(${dir*130}%) rotate(${dir*16}deg)`;c.style.opacity=0;setTimeout(()=>{q.push(q.shift());lay();busy=false},300)};
+deck.onpointerdown=e=>{x0=e.clientX;dx=0;el.dataset.touched=1;deck.setPointerCapture(e.pointerId)};
+deck.onpointermove=e=>{if(x0===null||busy)return;dx=e.clientX-x0;q[0].style.transition='none';q[0].style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`};
+const end=cancel=>{if(x0===null)return;x0=null;q[0].style.transition='';if(cancel)lay();else if(Math.abs(dx)>60)fly(Math.sign(dx));else if(Math.abs(dx)<6)fly(1);else lay()};
+deck.onpointerup=()=>end(false);deck.onpointercancel=()=>end(true);
+deck.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.dataset.touched=1;fly(1)}};
+lay();cover(el,()=>fly(1))});
+
+document.querySelectorAll('.desk').forEach(el=>{const im=[...el.querySelectorAll('.pan img')],b=[...el.querySelectorAll('.tabs button')],pan=el.querySelector('.pan');let i=0,drag=null;
+const show=k=>{i=k;im.forEach((x,n)=>x.classList.toggle('on',n===k));b.forEach((x,n)=>x.setAttribute('aria-pressed',n===k));pan.scrollLeft=0};
+b.forEach((x,k)=>x.onclick=()=>{el.dataset.touched=1;show(k)});
+pan.addEventListener('pointerdown',e=>{el.dataset.touched=1;if(e.pointerType==='mouse'){drag=e.clientX+pan.scrollLeft;pan.setPointerCapture(e.pointerId);e.preventDefault()}});
+pan.onpointermove=e=>{if(drag!==null)pan.scrollLeft=drag-e.clientX};pan.onpointerup=pan.onpointercancel=()=>drag=null;pan.style.cursor='grab';
+cover(el,()=>show((i+1)%im.length))});
 </script></body></html>
