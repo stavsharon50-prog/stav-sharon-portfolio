@@ -26,11 +26,15 @@ header.nav a{color:var(--acc)}
 /* hero */
 .hero{padding:clamp(64px,9vw,110px) 0 0}
 .hero+section{padding-top:clamp(56px,7vw,88px)}
+.htop{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,56px)}
+.wm{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-size:clamp(34px,4vw,44px);line-height:1;color:var(--acc2);letter-spacing:-.01em}
+.wm i{width:14px;height:14px;border-radius:50% 0 50% 0;background:linear-gradient(135deg,var(--lime),var(--acc));display:inline-block;transform:translateY(-2px)}
+.tags{display:flex;gap:10px;flex-wrap:wrap}.tags span{display:inline-flex;padding:9px 18px;border-radius:999px;font-size:14px;font-weight:600;color:var(--acc2);background:#eef4e8;border:1px solid #0d3a2d12}
 .hero .n{max-width:1000px}.hero h1{font-family:var(--serif);font-size:clamp(44px,6.6vw,84px);font-weight:400;letter-spacing:-.02em;line-height:1}
 .hero h1 em{color:var(--acc)}
 .hero .lead{max-width:640px;margin:22px auto 0;color:var(--muted);font-size:16.5px}
 .meta{display:grid;grid-template-columns:repeat(5,1fr);margin:44px auto 0;max-width:960px;border-top:1px solid #0000000f;border-bottom:1px solid #0000000f}
-.meta div{padding:16px 10px;text-align:center;font-size:14px;font-weight:500}
+.meta div{padding:16px 10px;text-align:left;font-size:14px;font-weight:500}
 .meta span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#9aa09b;margin-bottom:4px;font-weight:400}
 @media(max-width:760px){.meta{grid-template-columns:1fr 1fr}}
 
@@ -178,6 +182,8 @@ footer{padding:40px var(--pad) 56px;max-width:1240px;margin:0 auto;display:flex;
 .lb img,.lb video{max-width:none;width:min(1800px,100%);height:auto;border-radius:8px;touch-action:pinch-zoom}
 .lb button{position:fixed;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:#ffffff26;color:#fff;font-size:22px;line-height:1;cursor:pointer}
 @media(max-width:600px) and (orientation:portrait){.lb img,.lb video{width:220%}.lb .in{justify-content:flex-start}}
+.hero .n{text-align:left;max-width:1120px}.hero .lead{margin-left:0}.hero .meta{margin-left:0;margin-right:0;max-width:none}.hero .meta div{padding-left:0}
+@media(max-width:600px){.tags span{padding:8px 14px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -187,6 +193,7 @@ footer{padding:40px var(--pad) 56px;max-width:1240px;margin:0 auto;display:flex;
 
 <header class="hero">
  <div class="n rv">
+  <div class="htop"><span class="wm"><i></i>Croptimize</span><div class="tags"><span>UX / UI</span><span>B2B web system</span><span>Climate tech</span></div></div>
   <h1>Turning climate models into<br><em>confident sourcing decisions</em></h1>
   <p class="lead">I designed Croptimize's sourcing system end to end: a B2B platform where procurement teams evaluate farms and suppliers, and decide where to source, today and over the next decade.</p>
  </div>
