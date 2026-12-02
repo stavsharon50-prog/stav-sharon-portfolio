@@ -28,10 +28,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* nav */
 header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px var(--pad);background:color-mix(in srgb,var(--paper) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid #0000000d}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:500}
-.lg{--h:34px;position:relative;display:inline-block;padding-right:calc(var(--h)*.42);padding-top:calc(var(--h)*.12)}
-.lg-w{height:var(--h);width:auto;display:block}
-.lg-a{position:absolute;width:calc(var(--h)*.27);height:calc(var(--h)*.27);left:calc(var(--h)*2.977 - var(--h)*.135);top:calc(var(--h)*.12 + var(--h)*.053 - var(--h)*.135);will-change:transform}
-@media(max-width:600px){.ticker{font-size:9.5px;padding:3px 0;letter-spacing:.02em}.lg{--h:28px}header{padding-top:8px;padding-bottom:8px}}
+.lg{width:58px;height:58px;border-radius:50%;background:#fbf7ee;box-shadow:inset 0 0 0 2px #0827FB;display:grid;place-items:center;will-change:transform}
+.lg img{width:72%;height:auto;display:block}
+@media(max-width:600px){.ticker{font-size:9.5px;padding:3px 0;letter-spacing:.02em}.lg{width:50px;height:50px}header{padding-top:8px;padding-bottom:8px}}
 nav{display:flex;gap:6px}
 nav a{text-decoration:none;color:var(--ink);padding:6px 12px;border-radius:99px;transition:background .2s}
 @media(hover:hover){nav a:hover{background:var(--ink-soft)}}
@@ -197,7 +196,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
 <div class="ticker" aria-hidden="true"><span>Social Media · Content Creator · UX/UI Designer · Graphic Designer · Photographer · Social Media · Content Creator · UX/UI Designer · Graphic Designer · Photographer ·</span><span>Social Media · Content Creator · UX/UI Designer · Graphic Designer · Photographer · Social Media · Content Creator · UX/UI Designer · Graphic Designer · Photographer ·</span></div>
 
 <header>
-  <a class="brand" href="#top" aria-label="Stav Sharon"><span class="lg"><img class="lg-w" src="media/logo-stav.png" alt="stav"><img class="lg-a" src="media/logo-ast.png" alt=""></span></a>
+  <a class="brand" href="#top" aria-label="Stav Sharon"><span class="lg"><img src="media/logo-full.png" alt="stav creative"></span></a>
   <nav>
     <a href="#worlds">Work</a>
     <a href="#about">About</a>
@@ -422,7 +421,7 @@ if(location.hash)history.replaceState(null,'',location.pathname+location.search)
 document.querySelectorAll('a[href^="#"]').forEach(a=>{if(a.onclick)return;a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}})});
 
 // rotate logo on scroll
-(()=>{const lg=document.querySelector('.brand .lg-a');if(!lg||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let t=false;
+(()=>{const lg=document.querySelector('.brand .lg');if(!lg||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let t=false;
 addEventListener('scroll',()=>{if(t)return;t=true;requestAnimationFrame(()=>{lg.style.transform=`rotate(${scrollY*0.35}deg)`;t=false})},{passive:true})})();
 
 // back to top
