@@ -78,13 +78,13 @@ ul,ol{list-style:none}li{display:flex;flex-direction:column;padding:12px 0;borde
 .phone{border:0;padding:0;border-radius:30px;overflow:hidden;box-shadow:0 30px 60px #0007;background:#fff}
 .phone img,.deck img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-select:none}
 .phone img{transition:transform .32s cubic-bezier(.2,.7,.2,1);-webkit-user-drag:none}
-.swipe .stage{position:relative}.swipe .hint{z-index:9}.uxs.used .hint{opacity:0}
+.swipe .stage{position:relative}.swipe .hint{z-index:9}.uxs.used .hint{opacity:0!important}
 .ux .stage{touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 .deck img{border-radius:30px;box-shadow:0 20px 50px #0006;transition:transform .35s,opacity .35s;-webkit-user-drag:none}
 .win{width:100%;max-width:620px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 30px 60px #0007;display:flex;flex-direction:column;height:min(100% - 60px,440px)}
 .barw{display:flex;gap:6px;padding:10px 12px;background:#e9ece8}.barw i{width:9px;height:9px;border-radius:50%;background:#aeb6af}
-.view{position:relative;flex:1;min-height:0;overflow:hidden}.hint{position:absolute;right:14px;top:50%;margin-top:-32px;display:flex;flex-direction:column;align-items:center;justify-content:center;width:72px;height:64px;border-radius:20px;background:#FF4097;color:#FFF5D0;font-weight:800;font-size:13px;pointer-events:none;box-shadow:0 8px 24px #0006;animation:nudge 1.4s ease-in-out infinite;transition:opacity .4s}
-.hint svg{width:44px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}@keyframes nudge{50%{transform:translateX(-26px)}}
+.view{position:relative;flex:1;min-height:0;overflow:hidden}.hint{position:absolute;right:14px;top:50%;margin-top:-32px;display:flex;flex-direction:column;align-items:center;justify-content:center;width:56px;height:40px;border-radius:0;background:none;color:#FFF5D0;opacity:.55;font-weight:500;font-size:11px;letter-spacing:.04em;text-shadow:0 1px 8px #0008;pointer-events:none;box-shadow:none;animation:nudge 1.8s ease-in-out infinite;transition:opacity .4s}
+.hint svg{width:32px;height:16px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}@keyframes nudge{50%{transform:translateX(-12px)}}
 .pan{height:100%}.pan img{display:none;width:100%;height:100%;object-fit:cover;object-position:0 0}.pan img.on{display:block;animation:look 3.6s .2s ease-in-out forwards;animation-play-state:paused}.uxs.run .pan img.on{animation-play-state:running}@keyframes look{to{object-position:100% 0}}
 .cta{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font:400 12px 'Space Mono',monospace;letter-spacing:.08em}
 .cta a{font:600 15px Outfit,sans-serif;letter-spacing:0;display:inline-flex;align-items:center;min-height:44px;padding:0 24px;border-radius:99px;border:1.5px solid #FFF5D0;text-decoration:none}
@@ -162,6 +162,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{const o=shows.find(x=>x.el=
 
 /* UX/UI: same story player as the other sections. Phone: one run through both projects. Wide screens: one run per column. */
 const uxs=reel.querySelector('.uxs'),projects=[...uxs.querySelectorAll('.ux')];
+uxs.querySelectorAll('img').forEach(im=>{im.loading='eager';let n=0;const fix=()=>{if(n++<3)setTimeout(()=>{const u=im.getAttribute('src').split('?')[0];im.src=u+'?r='+n+Date.now()%1000},400*n)};im.addEventListener('error',fix);if(im.complete&&!im.naturalWidth)fix()});
 const screens=projects.map(el=>[...el.querySelectorAll('.phone img,.deck img,.pan img')]);
 const draw=[
  i=>{const L=screens[0].length;screens[0].forEach((c,n)=>{const k=(n-i+L)%L,gone=k===L-1;c.style.zIndex=gone?L+1:L-k;c.style.opacity=gone?0:1;c.style.filter=!gone&&k?`brightness(${1-k*.18})`:'';c.style.transform=gone?'translateX(-130%) rotate(-16deg)':k?`translateX(${k*14}px) rotate(${k*4}deg) scale(${1-k*.04})`:''})},
