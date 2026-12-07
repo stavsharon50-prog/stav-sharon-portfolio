@@ -252,11 +252,6 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
     </div>
   </section>
 
-  <section class="section clients" aria-label="Clients">
-    <div class="section-head"><h2>Clients &amp; collaborations</h2></div>
-    <div class="logos"><div class="logos-track" id="logos"></div></div>
-  </section>
-
   <section class="section about" id="about">
     <div class="section-head"><h2>About</h2></div>
     <div class="about-grid">
@@ -365,11 +360,6 @@ grid.querySelectorAll('.cycle').forEach((c,n)=>{c.dataset.o=n;io2.observe(c)});
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let tick=0;
 if(!rm)setInterval(()=>{cyc.forEach(c=>{const im=c.children,k=[...im].findIndex(x=>x.classList.contains('on'));im[k].classList.remove('on');im[(k+1)%im.length].classList.add('on')})},1200);
 
-const L=document.getElementById('logos'),names=['yad2','AIG','NMC Live','Slimz','Paradiso','OBI','Café Europa','A.K.A.'];
-for(let k=0;k<3;k++)names.forEach((n,i)=>{const im=new Image();im.src=`media/c${i+1}.png`;if(i===7)im.className='sm';im.alt=k?'':n;if(k)im.setAttribute('aria-hidden','true');L.appendChild(im)});
-(()=>{let x=0,t0=performance.now();const sp=40;function gap(el){return el.getBoundingClientRect().width+parseFloat(getComputedStyle(el).marginRight)}
-function step(t){const dt=Math.min(t-t0,100);t0=t;x-=sp*dt/1000;const f=L.firstElementChild,w=gap(f);if(w>0&&-x>=w){x+=w;L.appendChild(f)}L.style.transform=`translateX(${x}px)`;requestAnimationFrame(step)}
-requestAnimationFrame(step)})();
 
 // lightbox
 const lb=document.getElementById('lb'),lg=document.getElementById('lbGallery');let cur=0,last=null;
