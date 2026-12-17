@@ -135,7 +135,7 @@ const shows=[...reel.querySelectorAll('.show')].map(el=>{
    const extend=(host,list)=>{const els=list.map(s=>{const g=document.createElement('div');g.className='ext-bg';
      if(s.src){g.style.backgroundImage=`url(${s.src})`;g.style.backgroundSize=`${s.n*100}% 100%`;g.style.backgroundPosition=`${s.n>1?s.i/(s.n-1)*100:0}% 0`;g.style.aspectRatio=s.a;const p=new Image();p.src=s.src;waits.push(p.decode().catch(()=>{}))}
      host.appendChild(g);return g});
-    host._paint=n=>{const s=list[n];host.style.background=`linear-gradient(${s.top} 50%,${s.bot} 50%)`;els.forEach((g,k)=>g.classList.toggle('on',k===n));host.dataset.light=s.l;o.tint&&o.tint()};host._paint(0)};
+    host._paint=n=>{const s=list[n];host.style.background=s.top;els.forEach((g,k)=>g.classList.toggle('on',k===n));host.dataset.light=s.l;o.tint&&o.tint()};host._paint(0)};
    if(it.k==='ext'){d.style.setProperty('--f',(it.f??3)+'%');if(it.x)extend(d,it.x)}
    if(it.tall)d.classList.add('tall');if(it.step)d.dataset.step=it.step;
    (it.s||[it]).forEach((f,n)=>{const name=f.v?f.p:f.i,poster=M+name+'.jpg';let host=d;
