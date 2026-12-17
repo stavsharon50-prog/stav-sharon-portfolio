@@ -213,7 +213,12 @@ function recentre(cur){const at=()=>[...reel.children].indexOf(cur);if(at()===2)
  while(at()>2)reel.append(reel.firstElementChild);
  while(at()<2)reel.prepend(reel.lastElementChild);
  reel.scrollTop=cur.offsetTop;reel.style.scrollSnapType='';tone()}
-function rest(){clearTimeout(settle);settle=setTimeout(()=>{if(held)return;const cur=here();if(Math.abs(cur.offsetTop-reel.scrollTop)<8)recentre(cur);else rest()},120)}
+function rest(){clearTimeout(settle);settle=setTimeout(()=>{if(held)return;const cur=here(),t=reel.scrollTop,vh=reel.clientHeight;
+ if(Math.abs(cur.offsetTop-t)<8){recentre(cur);return}
+ /* resting inside a section taller than the screen: leave it where the reader stopped */
+ if([...reel.children].some(c=>c.offsetHeight>vh+4&&t>c.offsetTop-8&&t<c.offsetTop+c.offsetHeight-vh+8))return;
+ /* stopped part-way through a full-screen section: glide to its start */
+ reel.scrollTo({top:cur.offsetTop,behavior:'smooth'})},120)}
 reel.addEventListener('scroll',rest,{passive:true});
 reel.addEventListener('touchstart',()=>held=true,{passive:true});
 ['touchend','touchcancel'].forEach(t=>reel.addEventListener(t,e=>{held=e.touches.length>0;rest()},{passive:true}));
