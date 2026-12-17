@@ -162,6 +162,10 @@ body{padding-top:0}
 @media(min-width:900px){
 .top{top:var(--hd,35px)}#all{top:calc(var(--hd,35px) + 14px)}#info{top:calc(var(--hd,35px) + 12px)}#menu{top:calc(var(--hd,35px) + 60px)}
 }
+
+@media(min-width:900px){
+.steps{gap:0}.step button{padding:8px 0}.step p{padding:0 0 12px 56px}
+}
 </style></head><body>
 <div class="top"><img src="logo-cream.png" alt="&amp;stuff creative"></div>
 <button type="button" id="all" aria-expanded="false" aria-controls="menu">All work</button>
@@ -184,7 +188,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const box=document.querySelector('.steps'),all=[...box.querySelectorAll('.step')];
 function pick(i){all.forEach((s,k)=>{s.classList.toggle('on',k===i);s.querySelector('button').setAttribute('aria-expanded',k===i)})}
 all.forEach((s,i)=>{s.querySelector('button').onclick=()=>{touched=true;box.classList.remove('auto');pick(i)};s.querySelector('.prog').addEventListener('animationend',()=>pick((i+1)%all.length))});
-let touched=false;new IntersectionObserver(es=>es.forEach(e=>box.classList.toggle('auto',e.isIntersecting&&panel.classList.contains('on')&&!touched&&!still)),{threshold:.5}).observe(box);
+let touched=false;new IntersectionObserver(es=>es.forEach(e=>box.classList.toggle('auto',e.isIntersecting&&!touched&&!still)),{threshold:.5}).observe(box);
 function stepper(on){if(on){touched=false;pick(0)}else box.classList.remove('auto')}
 
 
