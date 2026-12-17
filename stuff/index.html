@@ -200,6 +200,7 @@ function stepper(on){if(on){touched=false;pick(0)}else box.classList.remove('aut
 function tone(){const el=[...reel.querySelectorAll('.show')].find(x=>Math.abs(x.offsetTop-reel.scrollTop)<x.clientHeight/2);document.body.classList.toggle('onlight',!!(el&&el.classList.contains('light')))}
 reel.addEventListener('scroll',()=>tone(),{passive:true});
 /* one screen per section: it runs through all the section's work */
+{const d=SETS.design,k=d.findIndex(x=>x.id==='w01');if(k>0)d.unshift(...d.splice(k,1));}
 SETS.design=SETS.design.concat(SETS.reels);delete SETS.reels;
 const shows=[...reel.querySelectorAll('.show')].map(el=>{
  const items=SETS[el.dataset.show],box=el.querySelector('.panes'),bars=el.querySelector('.bars'),o={el,page:0,seen:false};
