@@ -152,6 +152,12 @@ body{padding-top:0}
 #panel>div>section:has(.steps){grid-column:2}
 #panel>div>section:has(.contact){grid-column:1/-1;text-align:center}
 }
+
+@media(min-width:900px){
+.top{background:rgba(253,215,217,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-bottom:10px}
+#all{background:rgba(253,215,217,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:99px}
+#info{background:rgba(253,215,217,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+}
 </style></head><body>
 <div class="top"><img src="logo-cream.png" alt="&amp;stuff creative"></div>
 <button type="button" id="all" aria-expanded="false" aria-controls="menu">All work</button>
@@ -258,6 +264,7 @@ new IntersectionObserver(es=>es.forEach(e=>{const now=e.intersectionRatio>=.6;if
 function refresh(){shows.forEach(o=>o.sync());uxSync()}
 function toggle(on){if(on)closeMenu();panel.classList.toggle('on',on);info.textContent=on?'✕':'i';info.setAttribute('aria-expanded',on);info.setAttribute('aria-label',on?'Close':'About &stuff');allBtn.hidden=on;refresh();stepper(on)}
 info.onclick=()=>toggle(!panel.classList.contains('on'));
+addEventListener('click',e=>{if(wide.matches&&e.target.closest&&e.target.closest('#info')){e.preventDefault();e.stopImmediatePropagation();panel.scrollIntoView({behavior:'smooth',block:'start'})}},true);
 document.getElementById('more').onclick=()=>{panel.scrollTop=0;toggle(true)};
 const sec=k=>reel.querySelector(k==='ux'?'.uxs':'.show.'+k);
 function goTo(el){if(wide.matches)el.scrollIntoView({behavior:'smooth',block:'start'});else reel.scrollTop=el.offsetTop}
