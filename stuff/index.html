@@ -158,6 +158,10 @@ body{padding-top:0}
 #all{background:rgba(253,215,217,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:99px}
 #info{background:rgba(253,215,217,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 }
+
+@media(min-width:900px){
+.top{top:var(--hd,35px)}#all{top:calc(var(--hd,35px) + 14px)}#info{top:calc(var(--hd,35px) + 12px)}#menu{top:calc(var(--hd,35px) + 60px)}
+}
 </style></head><body>
 <div class="top"><img src="logo-cream.png" alt="&amp;stuff creative"></div>
 <button type="button" id="all" aria-expanded="false" aria-controls="menu">All work</button>
@@ -264,6 +268,8 @@ new IntersectionObserver(es=>es.forEach(e=>{const now=e.intersectionRatio>=.6;if
 function refresh(){shows.forEach(o=>o.sync());uxSync()}
 function toggle(on){if(on)closeMenu();panel.classList.toggle('on',on);info.textContent=on?'✕':'i';info.setAttribute('aria-expanded',on);info.setAttribute('aria-label',on?'Close':'About &stuff');allBtn.hidden=on;refresh();stepper(on)}
 info.onclick=()=>toggle(!panel.classList.contains('on'));
+/* desktop header: sits right under the ticker while it is visible, then glues to the top of the screen */
+const setHd=()=>document.documentElement.style.setProperty('--hd',(wide.matches?Math.max(0,35-scrollY):35)+'px');addEventListener('scroll',setHd,{passive:true});setHd();wide.addEventListener('change',setHd);
 addEventListener('click',e=>{if(wide.matches&&e.target.closest&&e.target.closest('#info')){e.preventDefault();e.stopImmediatePropagation();panel.scrollIntoView({behavior:'smooth',block:'start'})}},true);
 document.getElementById('more').onclick=()=>{panel.scrollTop=0;toggle(true)};
 const sec=k=>reel.querySelector(k==='ux'?'.uxs':'.show.'+k);
