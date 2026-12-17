@@ -134,6 +134,14 @@ body{padding-top:0}
 .lp img{height:26px;width:auto;margin-right:56px;display:block}
 .top{top:40px}#all{top:54px}#info{top:52px}#menu{top:100px}
 }
+
+@media(min-width:900px){
+#panel{position:static;inset:auto;grid-column:1/-1;order:4;transform:none;visibility:visible;background:none;color:#DC2743;overflow:visible;padding:0 0 40px}
+#panel>div{max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;align-items:start}
+#panel h2{color:#DC2743}
+#panel .mail,#panel .soc{background:#DC2743;color:#FDD7D9}
+#reel>.slide.end #more{display:none}
+}
 </style></head><body>
 <div class="top"><img src="logo-cream.png" alt="&amp;stuff creative"></div>
 <button type="button" id="all" aria-expanded="false" aria-controls="menu">All work</button>
