@@ -144,6 +144,14 @@ body{padding-top:0}
 #panel .logos,#panel section:has(.logos){display:none}
 #reel>.slide.end{padding:64px 24px 24px}
 }
+
+@media(min-width:900px){
+.eng h2,.brands h2{text-align:center;margin-left:0}
+#panel>div h1{grid-column:1/-1;text-align:center;margin:0 auto;max-width:960px}
+#panel>div>section:has(ul){grid-column:1}
+#panel>div>section:has(.steps){grid-column:2}
+#panel>div>section:has(.contact){grid-column:1/-1;text-align:center}
+}
 </style></head><body>
 <div class="top"><img src="logo-cream.png" alt="&amp;stuff creative"></div>
 <button type="button" id="all" aria-expanded="false" aria-controls="menu">All work</button>
